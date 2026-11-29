@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
@@ -156,9 +156,9 @@ export default function HeroSection({ now }: { now: number }) {
   const copyFrameRef = useRef<number | null>(null);
   const heroRef = useRef<HTMLElement | null>(null);
   const transitionUntilRef = useRef(0);
-  const heroImages = slidesInSeason(baseHeroImages, now);
+  const heroImages = useMemo(() => slidesInSeason(baseHeroImages, now), [now]);
 
-  const showSlide = (index: number) => {
+  const showSlide = useCallback((index: number) => {
     if (index === currentImage || performance.now() < transitionUntilRef.current) return;
     setReadySlides((ready) => (ready.has(index) ? ready : new Set(ready).add(index)));
     setCurrentImage(index);
@@ -184,7 +184,7 @@ export default function HeroSection({ now }: { now: number }) {
       }
     };
     copyFrameRef.current = requestAnimationFrame(matchCopyToPhoto);
-  };
+  }, [currentImage]);
 
   useEffect(() => () => {
     if (copyFrameRef.current !== null) cancelAnimationFrame(copyFrameRef.current);
@@ -208,7 +208,7 @@ export default function HeroSection({ now }: { now: number }) {
     return () => {
       if (rotationRef.current) clearTimeout(rotationRef.current);
     };
-  }, [currentImage, heroImages, paused]);
+  }, [currentImage, heroImages, paused, showSlide]);
 
   useEffect(() => {
     if (paused) return;
