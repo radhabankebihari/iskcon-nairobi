@@ -1530,5 +1530,597 @@
   },
   "ultrawide /visit": {
     "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /blog": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /blog/sri-nama-sankirtana-adhivasa": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /festivals": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /festivals/gaura-purnima": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /festivals/janmashtami": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /festivals/radhashtami": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /leadership": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /learn": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /projects/thika-farm": {
+    "R6-image-too-small": 2
+  },
+  "webkit desktop-fhd /serve": {
+    "R6-image-too-small": 1
+  },
+  "webkit desktop-fhd /srila-prabhupada": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /": {
+    "R5-subject-covered": 1
+  },
+  "webkit laptop-125 /blog": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /blog/sri-nama-sankirtana-adhivasa": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /festivals": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /festivals/gaura-purnima": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /festivals/janmashtami": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /festivals/radhashtami": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /leadership": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /learn": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /projects/thika-farm": {
+    "R6-image-too-small": 2
+  },
+  "webkit laptop-125 /serve": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-125 /srila-prabhupada": {
+    "R6-image-too-small": 1
+  },
+  "webkit laptop-1366 /": {
+    "R5-subject-covered": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-1366 /about": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /blog": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /blog/sri-nama-sankirtana-adhivasa": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /contact": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /donate": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /donate/general": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /festivals": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /festivals/gaura-purnima": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-1366 /festivals/janmashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /festivals/kartik": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /festivals/kirtan-safari": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /festivals/radhashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /guest-house": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /leadership": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-1366 /learn": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /media": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /offline": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /privacy": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /projects": {
+    "R6-image-too-small": 3,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-1366 /projects/food-for-life": {
+    "R9-floating-overlap": 3
+  },
+  "webkit laptop-1366 /projects/hktc-juja": {
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-1366 /projects/hktc-nairobi": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /projects/hktc-nairobi/apply": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /projects/thika-farm": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /serve": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 3
+  },
+  "webkit laptop-1366 /srila-prabhupada": {
+    "R4-action-below-first-screen": 1,
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /terms": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-1366 /visit": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /": {
+    "R5-subject-covered": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /about": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /blog": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /blog/sri-nama-sankirtana-adhivasa": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /contact": {
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /donate": {
+    "R9-floating-overlap": 3
+  },
+  "webkit laptop-150 /donate/general": {
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /festivals": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /festivals/gaura-purnima": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /festivals/janmashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /festivals/kartik": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /festivals/kirtan-safari": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /festivals/radhashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /guest-house": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /leadership": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /learn": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /media": {
+    "R6-image-too-small": 6,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /offline": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /privacy": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /projects": {
+    "R6-image-too-small": 4,
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /projects/food-for-life": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 3
+  },
+  "webkit laptop-150 /projects/hktc-juja": {
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /projects/hktc-nairobi": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /projects/hktc-nairobi/apply": {
+    "R9-floating-overlap": 2
+  },
+  "webkit laptop-150 /projects/thika-farm": {
+    "R6-image-too-small": 3,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /serve": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 3
+  },
+  "webkit laptop-150 /srila-prabhupada": {
+    "R4-action-below-first-screen": 1,
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /terms": {
+    "R9-floating-overlap": 1
+  },
+  "webkit laptop-150 /visit": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-360 /": {
+    "R5-subject-covered": 1,
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /about": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /blog": {
+    "R9-floating-overlap": 3
+  },
+  "webkit phone-360 /blog/jharikhanda-forest-kirtan-safari": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /blog/sri-nama-sankirtana-adhivasa": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /donate": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-360 /donate/general": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /festivals": {
+    "R6-image-too-small": 1
+  },
+  "webkit phone-360 /festivals/gaura-purnima": {
+    "R6-image-too-small": 1
+  },
+  "webkit phone-360 /festivals/janmashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /festivals/kartik": {
+    "R4-action-below-first-screen": 1,
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-360 /festivals/kirtan-safari": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /festivals/radhashtami": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /guest-house": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-360 /leadership": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /learn": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /media": {
+    "R6-image-too-small": 1
+  },
+  "webkit phone-360 /privacy": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /projects": {
+    "R6-image-too-small": 3,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-360 /projects/food-for-life": {
+    "R6-image-too-small": 2
+  },
+  "webkit phone-360 /projects/hktc-juja": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /projects/hktc-nairobi": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /projects/hktc-nairobi/apply": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /projects/thika-farm": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /serve": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /srila-prabhupada": {
+    "R6-image-too-small": 1
+  },
+  "webkit phone-360 /terms": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-360 /visit": {
+    "R6-image-too-small": 1
+  },
+  "webkit phone-landscape /": {
+    "R5-subject-cropped": 3,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /about": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /blog": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /blog/sri-nama-sankirtana-adhivasa": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /contact": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /donate": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /donate/general": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals/gaura-purnima": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals/janmashtami": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals/kartik": {
+    "R4-action-below-first-screen": 1,
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals/kirtan-safari": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /festivals/radhashtami": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /guest-house": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /leadership": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /learn": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /media": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /offline": {
+    "R4-action-below-first-screen": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /privacy": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /projects": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /projects/food-for-life": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /projects/hktc-juja": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /projects/hktc-nairobi": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /projects/hktc-nairobi/apply": {
+    "R9-floating-overlap": 1
+  },
+  "webkit phone-landscape /projects/thika-farm": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /serve": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /srila-prabhupada": {
+    "R4-action-below-first-screen": 1,
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /terms": {
+    "R9-floating-overlap": 2
+  },
+  "webkit phone-landscape /visit": {
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /": {
+    "R6-image-too-small": 3,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /about": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /blog": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /blog/jharikhanda-forest-kirtan-safari": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /blog/sri-nama-sankirtana-adhivasa": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /contact": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /donate": {
+    "R9-floating-overlap": 3
+  },
+  "webkit tablet-landscape /donate/general": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals/gaura-purnima": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals/janmashtami": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals/kartik": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals/kirtan-safari": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /festivals/radhashtami": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /guest-house": {
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /leadership": {
+    "R6-image-too-small": 2,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /learn": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /media": {
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /offline": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /privacy": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /projects": {
+    "R6-image-too-small": 4,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /projects/food-for-life": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /projects/hktc-juja": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /projects/hktc-nairobi": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /projects/hktc-nairobi/apply": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /projects/thika-farm": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /serve": {
+    "R9-floating-overlap": 2
+  },
+  "webkit tablet-landscape /srila-prabhupada": {
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /terms": {
+    "R9-floating-overlap": 1
+  },
+  "webkit tablet-landscape /visit": {
+    "R9-floating-overlap": 1
   }
 }
