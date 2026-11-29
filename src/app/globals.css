@@ -135,6 +135,13 @@ input, select, textarea {
     --site-nav-py: 0.75rem;
   }
 }
+/* RR-04: on short desktop screens (desk-short) the header starts in the compact
+   size it otherwise reaches on scroll, so scrolling changes only its background. */
+@media (min-width: 1024px) and (max-height: 799.98px) {
+  .site-nav {
+    --site-nav-py: 0.5rem;
+  }
+}
 
 /* Header before the page scripts load. The server always renders the header in
    its at-the-top form, so a refresh partway down a page drew the transparent,

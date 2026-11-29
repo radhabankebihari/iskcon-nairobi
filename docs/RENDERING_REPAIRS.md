@@ -16,7 +16,7 @@ when you start and when you finish.
 | RR-01 | Homepage hero: text off the Deities on laptops | Critical | L | To do | Needs a wide crop, see step 1 |
 | RR-02 | Header fits at 1280 to 1359px | Critical | S | In review | `rendering/release-a` (`e06dfe3`): full menu from 1360px (`nav-full`); R2 at 0. Owner approved the menu button at 1280-1359px on 27 Nov 2026. Step 0 visual comparison confirms 1366px keeps the full menu and owner-desktop is unchanged; screenshots sent for final review. |
 | RR-03 | Kirtan Safari headline below the header | Critical | S | In review | Both heroes now reserve the header only on short landscape screens; the archive also keeps padding at measured 320x568. The Kirtan Safari guard passes 34/34. Fresh `origin/main` comparison: tablet hero is unchanged; landscape and laptop hero differences remain. The tablet full-page screenshot still differs solely from RR-09's larger checkbox (75/78 pass). |
-| RR-04 | Compact header on short desktop screens | High | M | To do | After RR-02 |
+| RR-04 | Compact header on short desktop screens | High | M | In review | Owner approved, 29 Nov 2026. Header 63px instead of 105px on screens 1024px+ wide and under 800px tall; taller screens unchanged. Linux baseline pending. |
 | RR-05 | Page heroes sized by height too | High | M | To do | After RR-04 |
 | RR-06 | Festival heroes: buttons on the first screen | High | S | To do | After RR-05 |
 | RR-07 | WhatsApp button clear of content | Medium | S | In review | Owner, 29 Nov 2026: keep the floating button exactly as it is; move what it covers instead. Scroll cue, footer and landscape-phone page heroes now clear it at every measured size, with no change at 1440px and wider. Details below; Linux baseline and owner sign-off pending. |
@@ -153,6 +153,16 @@ Check there is no jump when scrolling starts.
 header plus status bar stays under 20% of the screen height; R3 passes.
 
 **Depends on.** RR-02 (same files).
+
+**Built on 29 November 2026; owner approved the screenshots the same day
+(RG-6).** Under `desk-short` (1024px or wider, under 800px tall) the header
+starts with the compact logo (50x46) and 0.5rem padding, so scrolling only
+fills in the background and the height never changes. Measured on `/about`:
+63px at rest instead of 105px at 1024x768, 1280x650, 1280x720, 1366x657,
+1366x768, 1440x760, 1536x730 and 1600x780 (under 10% of the screen); header
+plus status bar 102px (at most 15.7%). Unchanged at 1180x820, 1280x800,
+1440x900, 1920x960 and 1920x1030. Page heroes do not move yet; RR-05 uses the
+space.
 
 ### RR-05 Page heroes sized by height too
 
