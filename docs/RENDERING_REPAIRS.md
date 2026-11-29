@@ -29,7 +29,7 @@ when you start and when you finish.
 | RR-14 | Screenshot comparisons at laptop sizes | Medium | S | Done | `rendering/release-a`, 26 Nov 2026: `laptop` visual project at 1366x657 |
 | RR-15 | Seasonal slide checklist | High | S | Done | `rendering/release-a`, 26 Nov 2026: CONTENT_GUIDE checklist and `scripts/fake-time.mjs` |
 | RR-16 | Cards that size to their column | Low | L | Later | |
-| RR-17 | Hero words match the photo during slide changes | High | M | To do | Transition check first (RG-7), then fix |
+| RR-17 | Hero words match the photo during slide changes | High | M | In review | Dedicated guard first (`768e26a`), then copy fades and switches when the incoming photo becomes dominant. Seven transition checks pass across six visual viewports and reduced motion. Before/after frame captured for owner review (RG-6). |
 | RR-18 | Hero photo reloads before a slide change | Medium | S | To do | Seen at about 7.5s on the live homepage; confirm first |
 
 Status values: To do, In progress, In review, Done, Reopened, Waiting, Waiting on photos, Later.

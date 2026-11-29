@@ -146,12 +146,49 @@ function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean })
 
 export default function HeroSection({ now }: { now: number }) {
   const [currentImage, setCurrentImage] = useState(0);
+  const [copyIndex, setCopyIndex] = useState(0);
+  const [copyVisible, setCopyVisible] = useState(true);
   const [paused, setPaused] = useState(false);
   // Only the first slide downloads with the page. Each later slide is fetched
   // shortly before it appears, so a visitor who leaves early never pays for it.
   const [readySlides, setReadySlides] = useState(() => new Set([0]));
   const rotationRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyFrameRef = useRef<number | null>(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const transitionUntilRef = useRef(0);
   const heroImages = slidesInSeason(baseHeroImages, now);
+
+  const showSlide = (index: number) => {
+    if (index === currentImage || performance.now() < transitionUntilRef.current) return;
+    setReadySlides((ready) => (ready.has(index) ? ready : new Set(ready).add(index)));
+    setCurrentImage(index);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setCopyIndex(index);
+      return;
+    }
+    setCopyVisible(false);
+    transitionUntilRef.current = performance.now() + 2000;
+    if (copyFrameRef.current !== null) cancelAnimationFrame(copyFrameRef.current);
+    const matchCopyToPhoto = () => {
+      const slides = heroRef.current?.querySelectorAll<HTMLElement>("[data-slide-index]");
+      const incoming = slides?.[index];
+      if (!slides || !incoming) return;
+      const incomingOpacity = Number(getComputedStyle(incoming).opacity);
+      const otherOpacity = Math.max(...[...slides].filter((slide) => slide !== incoming).map((slide) => Number(getComputedStyle(slide).opacity)));
+      if (incomingOpacity >= otherOpacity) {
+        setCopyIndex(index);
+        setCopyVisible(true);
+        copyFrameRef.current = null;
+      } else {
+        copyFrameRef.current = requestAnimationFrame(matchCopyToPhoto);
+      }
+    };
+    copyFrameRef.current = requestAnimationFrame(matchCopyToPhoto);
+  };
+
+  useEffect(() => () => {
+    if (copyFrameRef.current !== null) cancelAnimationFrame(copyFrameRef.current);
+  }, []);
 
   useEffect(() => {
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
@@ -165,7 +202,7 @@ export default function HeroSection({ now }: { now: number }) {
     if (paused) return;
 
     rotationRef.current = setTimeout(() => {
-      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+      showSlide((currentImage + 1) % heroImages.length);
     }, heroImages[currentImage].durationMs ?? 6000);
 
     return () => {
@@ -182,15 +219,10 @@ export default function HeroSection({ now }: { now: number }) {
     return () => clearTimeout(timer);
   }, [currentImage, heroImages.length, paused]);
 
-  const showSlide = (index: number) => {
-    setReadySlides((ready) => (ready.has(index) ? ready : new Set(ready).add(index)));
-    setCurrentImage(index);
-  };
-
-  const currentHero = heroImages[currentImage];
+  const currentHero = heroImages[copyIndex];
 
   return (
-    <section data-deity-slide={currentHero.src.includes("hero-radha-bankebihari-official") ? "true" : undefined} data-gita-slide={currentHero.src.includes("bhagavad-gita-hero") ? "true" : undefined} className="home-hero relative w-full h-[88svh] min-h-[620px] max-h-[1000px] overflow-hidden sm:h-screen sm:min-h-[600px]">
+    <section ref={heroRef} data-deity-slide={currentHero.src.includes("hero-radha-bankebihari-official") ? "true" : undefined} data-gita-slide={currentHero.src.includes("bhagavad-gita-hero") ? "true" : undefined} className="home-hero relative w-full h-[88svh] min-h-[620px] max-h-[1000px] overflow-hidden sm:h-screen sm:min-h-[600px]">
       {/* The visible tagline rotates with each slide, so the page heading stays
           fixed for search engines and screen readers. */}
       <h1 className="sr-only">ISKCON Nairobi: Sri Sri Radha Bankebihari Temple</h1>
@@ -221,7 +253,7 @@ export default function HeroSection({ now }: { now: number }) {
       <div className="relative z-10 h-full flex flex-col">
         {/* Main Content */}
         <div className="hero-main flex-1 flex items-end pb-4 section-padding content-width sm:pb-10 lg:pb-14">
-          <div className="hero-copy max-w-3xl" data-copy-slide={currentImage}>
+          <div className={cn("hero-copy max-w-3xl transition-opacity duration-500", copyVisible ? "opacity-100" : "opacity-0")} data-copy-slide={copyIndex}>
             {/* Entrances use CSS only, so this copy shows without waiting for JavaScript. */}
             {/* Eyebrow */}
             <div className="hero-eyebrow flex items-center gap-3 mb-4 motion-safe:animate-fade-up [animation-fill-mode:both]">
