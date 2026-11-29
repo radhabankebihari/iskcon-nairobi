@@ -192,6 +192,18 @@ for (const screen of screens) {
       const tag = screen.tier === "full" ? " @screens-full" : "";
       test(`${route} fits${tag}`, async ({ page }, testInfo) => {
         test.skip(!["desktop", "webkit"].includes(testInfo.project.name), "The guard sets its own screen sizes.");
+        if (testInfo.project.name === "webkit") {
+          // WebKit upgrades localhost assets to HTTPS under the production CSP.
+          // Strip only that directive on local test documents; production is unchanged.
+          await page.route("**/*", async (requestRoute) => {
+            if (!requestRoute.request().isNavigationRequest()) return requestRoute.continue();
+            const response = await requestRoute.fetch();
+            const headers = response.headers();
+            const csp = headers["content-security-policy"];
+            if (csp) headers["content-security-policy"] = csp.replace(/;?\s*upgrade-insecure-requests\s*;?/i, ";");
+            await requestRoute.fulfill({ response, headers });
+          });
+        }
         await blockApiWrites(page);
         await page.goto(route, { waitUntil: "load" });
         await settle(page);
