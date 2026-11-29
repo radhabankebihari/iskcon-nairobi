@@ -17,7 +17,7 @@ when you start and when you finish.
 | RR-02 | Header fits at 1280 to 1359px | Critical | S | In review | `rendering/release-a` (`e06dfe3`): full menu from 1360px (`nav-full`); R2 at 0. Owner approved the menu button at 1280-1359px on 27 Nov 2026. Step 0 visual comparison confirms 1366px keeps the full menu and owner-desktop is unchanged; screenshots sent for final review. |
 | RR-03 | Kirtan Safari headline below the header | Critical | S | In review | Both heroes now reserve the header only on short landscape screens; the archive also keeps padding at measured 320x568. The Kirtan Safari guard passes 34/34. Fresh `origin/main` comparison: tablet hero is unchanged; landscape and laptop hero differences remain. The tablet full-page screenshot still differs solely from RR-09's larger checkbox (75/78 pass). |
 | RR-04 | Compact header on short desktop screens | High | M | In review | Owner approved, 29 Nov 2026. Header 63px instead of 105px on screens 1024px+ wide and under 800px tall; taller screens unchanged. Linux baseline pending. |
-| RR-05 | Page heroes sized by height too | High | M | To do | After RR-04 |
+| RR-05 | Page heroes sized by height too | High | M | In review | Owner approved, 30 Nov 2026. Sideways phones: page heroes fit one screen with the headline sized by height. Tall monitors: short hero up to 560px. All other sizes unchanged. Linux baseline pending. |
 | RR-06 | Festival heroes: buttons on the first screen | High | S | To do | After RR-05 |
 | RR-07 | WhatsApp button clear of content | Medium | S | In review | Owner, 29 Nov 2026: keep the floating button exactly as it is; move what it covers instead. Scroll cue, footer and landscape-phone page heroes now clear it at every measured size, with no change at 1440px and wider. Details below; Linux baseline and owner sign-off pending. |
 | RR-08 | Replace or reframe low-resolution photos | High | M | Waiting on photos | Owner to request originals |
@@ -185,6 +185,26 @@ height classes (for example `/about` and `/projects`).
 size, and no page hero is shorter than 40% of the screen at desktop-qhd.
 
 **Depends on.** RR-04 (uses the same height variables).
+
+**Measured first, 29 November 2026** (12 page types at 14 sizes, from 320x568
+to 3440x1340). Short laptops already pass: headlines sit 230px below the
+header and every description fits, so steps 1 and 3 were not needed (RG-3).
+The real failures were phones held sideways: page heroes 119-128% of the
+screen height (pages pass `sm:min-h-[500px]`), so the description started
+20-54px below the screen. At 2560x1300 only the `sm` hero (HKTC apply) was
+under 40% (38%).
+
+**Built; owner approved the screenshots on 30 November 2026 (RG-6).**
+- Under `max-ht-sm` the photo hero is exactly one screen tall (`h-svh`,
+  overriding page minimums), with top padding of the solid header plus 1rem.
+- Headline `clamp(2.25rem, min(9vw, 11vh), 4.25rem)`: it only shrinks on
+  screens under about 618px tall (43px at 844x390, 36px at 568x320).
+- Under `ht-xl` the `sm` hero may grow to 560px (546px at 2560x1300, 42%).
+
+Result: every sideways-phone page hero ends on the first screen; the other
+144 page and size combinations measured identically, including 1920x1030 and
+all short laptops. Janmashtami at 568x320 still overflows (216px) through
+`.festival-page-hero`, which Radhashtami shares: that is RR-06.
 
 ### RR-06 Festival heroes: buttons on the first screen
 

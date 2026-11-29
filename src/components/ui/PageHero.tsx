@@ -56,16 +56,19 @@ export default function PageHero({
   shareLabel,
 }: PageHeroProps) {
   const heights = {
-    sm: "h-[48vh] min-h-[340px] max-h-[460px] sm:h-[42vh] sm:min-h-[360px] sm:max-h-[500px]",
+    sm: "h-[48vh] min-h-[340px] max-h-[460px] sm:h-[42vh] sm:min-h-[360px] sm:max-h-[500px] ht-xl:max-h-[560px]!",
     md: "h-[52vh] min-h-[380px] max-h-[540px] sm:h-[50vh] sm:min-h-[420px] sm:max-h-[580px]",
     lg: "h-[58vh] min-h-[440px] max-h-[660px] sm:h-[65vh] sm:min-h-[500px] sm:max-h-[720px]",
   };
   const compact = variant === "compact" || !image;
+  // RR-05: on very short screens (phones turned sideways) the photo hero fills the
+  // screen exactly, so its words always end on the first screen.
+  const landscapePhone = "max-ht-sm:h-svh! max-ht-sm:min-h-0! max-ht-sm:max-h-none!";
   const heading = titleAccent ? `${title} ${titleAccent}` : title;
 
   return (
     <section
-      className={`relative overflow-hidden ${compact ? "bg-dusk" : heights[height]} ${compact ? "" : className}`}
+      className={`relative overflow-hidden ${compact ? "bg-dusk" : heights[height]} ${compact ? "" : `${className} ${landscapePhone}`}`}
     >
       {!compact && image && (
         <>
@@ -79,13 +82,13 @@ export default function PageHero({
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
 
       <div
-        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14 max-[767px]:max-ht-sm:pr-16!"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
+        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14 max-ht-sm:pt-[calc(var(--site-solid-header-height,51px)+1rem)]! max-ht-sm:pb-6! max-[767px]:max-ht-sm:pr-16!"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
       >
         {subtitle && <span className="eyebrow text-gold block mb-3">{subtitle}</span>}
 
         <h1
           className="font-display text-white text-shadow leading-tight max-w-4xl"
-          style={{ fontSize: compact ? "clamp(2rem, 8vw, 3.5rem)" : "clamp(2.25rem, 9vw, 4.25rem)" }}
+          style={{ fontSize: compact ? "clamp(2rem, 8vw, 3.5rem)" : "clamp(2.25rem, min(9vw, 11vh), 4.25rem)" }}
         >
           {heading}
         </h1>
