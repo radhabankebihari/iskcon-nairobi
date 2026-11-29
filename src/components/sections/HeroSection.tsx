@@ -198,6 +198,7 @@ export default function HeroSection({ now }: { now: number }) {
       {heroImages.map((image, i) => (
         <div
           key={image.src}
+          data-slide-index={i}
           data-gita-image={image.src.includes("bhagavad-gita-hero") ? "true" : undefined}
           className={cn(
             "absolute inset-0 transition-opacity duration-2000 ease-in-out",
@@ -220,7 +221,7 @@ export default function HeroSection({ now }: { now: number }) {
       <div className="relative z-10 h-full flex flex-col">
         {/* Main Content */}
         <div className="hero-main flex-1 flex items-end pb-4 section-padding content-width sm:pb-10 lg:pb-14">
-          <div className="hero-copy max-w-3xl">
+          <div className="hero-copy max-w-3xl" data-copy-slide={currentImage}>
             {/* Entrances use CSS only, so this copy shows without waiting for JavaScript. */}
             {/* Eyebrow */}
             <div className="hero-eyebrow flex items-center gap-3 mb-4 motion-safe:animate-fade-up [animation-fill-mode:both]">
