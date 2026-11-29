@@ -79,7 +79,7 @@ export default function PageHero({
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
 
       <div
-        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
+        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14 max-[767px]:max-ht-sm:pr-16!"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
       >
         {subtitle && <span className="eyebrow text-gold block mb-3">{subtitle}</span>}
 

@@ -315,7 +315,7 @@ export default function HeroSection({ now }: { now: number }) {
             </div>
 
             {/* Scroll hint */}
-            <div className="flex flex-col items-center gap-2 text-white/70">
+            <div className="flex flex-col items-center gap-2 text-white/70 min-[1024px]:max-[1439px]:mr-16 min-[640px]:max-[1023px]:max-ht-xl:mr-16 max-[1023px]:max-ht-sm:mr-16 max-[639px]:ht-sm:[@media(max-height:660px)]:mr-11">
               <span className="font-body text-xs tracking-[0.15em] uppercase">Scroll</span>
               <ArrowDown size={14} className="animate-bounce" />
             </div>

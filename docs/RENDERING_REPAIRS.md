@@ -19,18 +19,18 @@ when you start and when you finish.
 | RR-04 | Compact header on short desktop screens | High | M | To do | After RR-02 |
 | RR-05 | Page heroes sized by height too | High | M | To do | After RR-04 |
 | RR-06 | Festival heroes: buttons on the first screen | High | S | To do | After RR-05 |
-| RR-07 | WhatsApp button clear of content | Medium | S | Reopened | First version (`beaf272`) changed every width and was rolled back on 26 Nov 2026. Reverted on `rendering/step0-baseline` (`068603d`); Linux screen baseline recorded at `6c69fb3` from exact source `70f949d46430f4c9b0ea76c391f55124c8ab24b2`. Redo below 1440px only; showing the button on scroll needs owner approval. |
+| RR-07 | WhatsApp button clear of content | Medium | S | In review | Owner, 29 Nov 2026: keep the floating button exactly as it is; move what it covers instead. Scroll cue, footer and landscape-phone page heroes now clear it at every measured size, with no change at 1440px and wider. Details below; Linux baseline and owner sign-off pending. |
 | RR-08 | Replace or reframe low-resolution photos | High | M | Waiting on photos | Owner to request originals |
 | RR-09 | Tap targets of at least 24px | Medium | S | In review | `rendering/release-a` (`435f176`): 5 links fixed and the checkbox made 24px; most of the R8 drop came from the guard change `062e7c2`. The original guard recorded 22 R8 tap-target findings on Kirtan Safari at 768x1024. The larger checkbox changes the tablet form height by 7px and accounts for the remaining tablet visual comparison failure; close-up screenshots sent for owner approval. |
 | RR-10 | Subject boxes for every hero photo | High | M | To do | After RR-01 |
 | RR-11 | Shared art-directed image component | Medium | L | To do | After RR-01 and RR-10 |
 | RR-12 | Large and ultra-wide monitors | Low | M | To do | Owner reviews visually |
-| RR-13 | Safari (WebKit) in the screen guard | Medium | M | To do | CI can install WebKit itself; a local run needs the owner to approve the download |
+| RR-13 | Safari (WebKit) in the screen guard | Medium | M | In review | Owner approved local WebKit download. Separate WebKit project and baseline key added; local HTTP navigation strips only the production HTTPS-upgrade directive so assets load correctly. Pinned Linux run [46256910676](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46256910676) passed from exact source `613c7ee6be634087dfbe750022216dd8125f2225`; its artifact adds 173 Safari entries and changes no Chromium entries. Safari has its own CI job. |
 | RR-14 | Screenshot comparisons at laptop sizes | Medium | S | Done | `rendering/release-a`, 26 Nov 2026: `laptop` visual project at 1366x657 |
 | RR-15 | Seasonal slide checklist | High | S | Done | `rendering/release-a`, 26 Nov 2026: CONTENT_GUIDE checklist and `scripts/fake-time.mjs` |
 | RR-16 | Cards that size to their column | Low | L | Later | |
 | RR-17 | Hero words match the photo during slide changes | High | M | In review | Dedicated guard first (`768e26a`), then copy fades and switches when the incoming photo becomes dominant. Seven transition checks pass across six visual viewports and reduced motion. Before/after frame captured for owner review (RG-6). |
-| RR-18 | Hero photo reloads before a slide change | Medium | S | To do | Seen at about 7.5s on the live homepage; confirm first |
+| RR-18 | Hero photo reloads before a slide change | Medium | S | In review | Not reproduced on the release branch under 150ms latency and 200KB/s download across two automatic slide changes and a return to slide 0: one request per hero image, no visible image lost its loaded source after first load. No code change pending owner review. |
 
 Status values: To do, In progress, In review, Done, Reopened, Waiting, Waiting on photos, Later.
 
@@ -286,6 +286,35 @@ a design change: ask the owner before building it (RG-6).
 
 **Done when.** No R9 entries at any size, and `npm run test:visual:compare`
 shows no difference at `desktop` (1440x900) or `owner-desktop` (1920x1030).
+
+**Owner decision, 29 November 2026.** The floating button stays exactly as it
+is, in the same place and style on phones, tablets and desktops. It must not
+be moved, hidden or redesigned. Fix the elements it covers instead.
+
+**Built on 29 November 2026 (`rendering/step0-baseline`).** Measured on every
+page at 20 sizes; only elements that stay in place were moved. Paragraph text
+that scrolls past the button is normal and stays as it is.
+- Scroll cue: 64px of room at 1024-1439px (any height), at 640-1023px when the
+  hero fills the screen (`max-ht-xl`), and on landscape phones (`max-ht-sm`);
+  44px on portrait phones up to 660px tall (more would reach the slide dots
+  when a fourth seasonal slide shows). Portrait phones taller than that are
+  unchanged.
+- Footer: 60px of right room at 1024-1439px (the row stays on one line); at
+  640-1023px, 4.75rem of bottom room instead, because right room made the row
+  wrap at 768px.
+- Page heroes: 64px of right room on phones turned sideways (`max-ht-sm`,
+  under 768px wide), where the description ran under the button.
+
+Result: no hero or footer element under the button on any page at 320x568,
+360x640, 375x667, 390x844, 430x932, 568x320, 640x900, 667x375, 700x1000,
+768x1024, 820x1180, 844x390, 900x600, 932x430, 1024x768, 1024x1366, 1180x820,
+1280x650, 1366x657, 1440x900 and 1920x1030. Visual comparison: no difference
+at `mobile`, `desktop` and `owner-desktop`; tablet and landscape pages are 56px
+taller (the footer room) and otherwise identical except the homepage Scroll
+cue. The remaining R9 entries are body text scrolling past the button, kept
+by the owner's decision. Local Windows guard: the same 7 entries as before
+this change (6 R6, 1 R9 at reflow-320 `/projects/hktc-juja`), to be confirmed
+by the Linux baseline run.
 
 ### RR-09 Tap targets of at least 24px
 
