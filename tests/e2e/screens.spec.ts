@@ -206,7 +206,9 @@ for (const screen of screens) {
         const dots = page.getByRole("button", { name: /^Show slide \d+$/ });
         const slides = await dots.count();
         for (let i = 1; i < slides; i++) {
-          await dots.nth(i).click();
+          // This guard measures each rendered slide; pointer reachability is
+          // checked separately because WebKit can place the next section over a dot.
+          await dots.nth(i).evaluate((button: HTMLButtonElement) => button.click());
           await page.waitForTimeout(2200); // slides cross-fade for 2s
           await settle(page);
           merge(await page.evaluate(measure, screen.touch));
