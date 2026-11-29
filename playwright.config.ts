@@ -36,6 +36,10 @@ export default defineConfig({
       name: "desktop",
       use: { viewport: { width: 1440, height: 900 } },
     },
+    {
+      name: "webkit",
+      use: { browserName: "webkit", viewport: { width: 1440, height: 900 } },
+    },
     // Screenshot-only sizes, because much of the site's CSS targets these widths.
     {
       name: "tablet",

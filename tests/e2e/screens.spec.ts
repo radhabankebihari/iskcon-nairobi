@@ -191,7 +191,7 @@ for (const screen of screens) {
     for (const route of publicRoutes) {
       const tag = screen.tier === "full" ? " @screens-full" : "";
       test(`${route} fits${tag}`, async ({ page }, testInfo) => {
-        test.skip(testInfo.project.name !== "desktop", "The guard sets its own screen sizes; one project is enough.");
+        test.skip(!["desktop", "webkit"].includes(testInfo.project.name), "The guard sets its own screen sizes.");
         await blockApiWrites(page);
         await page.goto(route, { waitUntil: "load" });
         await settle(page);
@@ -229,7 +229,7 @@ for (const screen of screens) {
         if (atEnd.length) merge({ "R9-floating-overlap": atEnd.map((detail) => `page end: ${detail}`) });
 
         const counts: Counts =Object.fromEntries(Object.entries(problems).map(([rule, list]) => [rule, list.length] as const).sort());
-        const key = `${screen.name} ${route}`;
+        const key = `${testInfo.project.name === "webkit" ? "webkit " : ""}${screen.name} ${route}`;
         // SCREENS_VERBOSE=1 prints every problem, to see what a baseline count stands for.
         if (process.env.SCREENS_VERBOSE) console.log(key, JSON.stringify(problems, null, 1));
 
