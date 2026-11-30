@@ -1,11 +1,11 @@
 {
-  "version": "1.4.0",
-  "name": "Every Screen Repairs",
+  "version": "1.4.1",
+  "name": "Full Gita Slide",
   "publishedAt": "2026-11-30",
   "updateMode": "silent",
-  "summary": "The site fits laptops, tablets and phones held either way, with faces kept in view and sharper photos.",
+  "summary": "The Bhagavad-gita homepage slide shows its full photo, with no fade or dark band at the top.",
   "highlights": [
-    "Menu, headings and buttons fit short laptops and sideways phones",
-    "Page photos keep faces in view, and homepage words change with their photo"
+    "The Gita slide photo fills the whole hero on every screen",
+    "The whole book shows on phones held sideways"
   ]
 }
