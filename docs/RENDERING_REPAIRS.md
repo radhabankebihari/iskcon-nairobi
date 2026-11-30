@@ -20,11 +20,11 @@ when you start and when you finish.
 | RR-05 | Page heroes sized by height too | High | M | In review | Owner approved, 30 Nov 2026. Sideways phones: page heroes fit one screen with the headline sized by height. Tall monitors: short hero up to 560px. All other sizes unchanged. Linux baseline pending. |
 | RR-06 | Festival heroes: buttons on the first screen | High | S | In review | Owner approved, 30 Nov 2026. Festival calls to action on the first screen on phones and sideways phones; Kartik countdown kept clear of the WhatsApp button. Laptops, desktops and tablets unchanged. Linux baseline pending. |
 | RR-07 | WhatsApp button clear of content | Medium | S | In review | Owner, 29 Nov 2026: keep the floating button exactly as it is; move what it covers instead. Scroll cue, footer and landscape-phone page heroes now clear it at every measured size, with no change at 1440px and wider. Linux baseline recorded from exact source `3315c64` (runs [46291710637](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46291710637) Chromium, [46291714382](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46291714382) WebKit): R9 down by 240 entries in Chromium and 94 in WebKit; the 7 Windows-only entries do not occur on Linux. One unrelated rise: Chromium `tablet-air-landscape /media` R6 22 to 28 (gallery images loaded at measuring time; RR-07 changes nothing on that page at 1180px but footer spacing). RR-04 and RR-05 not yet in this baseline. |
-| RR-08 | Replace or reframe low-resolution photos | High | M | Waiting on photos | Owner to request originals |
+| RR-08 | Replace or reframe low-resolution photos | High | M | Waiting on photos | 30 Nov 2026: photo request drafted in `docs/PHOTO_REQUEST.md` for the owner to send. Download sizes fixed for the homepage slides on tall screens and the Guidance background (now the full originals); sharper still needs bigger originals. |
 | RR-09 | Tap targets of at least 24px | Medium | S | Approved | Owner approved, 30 Nov 2026, including the 24px checkbox. `rendering/release-a` (`435f176`): 5 links fixed and the checkbox made 24px; most of the R8 drop came from the guard change `062e7c2`. The original guard recorded 22 R8 tap-target findings on Kirtan Safari at 768x1024. The larger checkbox changes the tablet form height by 7px and accounts for the remaining tablet visual comparison failure; close-up screenshots sent for owner approval. |
-| RR-10 | Subject boxes for every hero photo | High | M | To do | After RR-01 |
+| RR-10 | Subject boxes for every hero photo | High | M | In review | 30 Nov 2026: subject boxes on 14 page heroes. Five crops moved so faces show (Leadership phones, Janmashtami laptops and desktops, Blog, HKTC Juja, Learn on big screens); awaiting owner screenshots approval. Words over faces left as they are (owner preference). |
 | RR-11 | Shared art-directed image component | Medium | L | To do | After RR-01 and RR-10 |
-| RR-12 | Large and ultra-wide monitors | Low | M | To do | Owner reviews visually |
+| RR-12 | Large and ultra-wide monitors | Low | M | In review | 30 Nov 2026: 15 pages captured at 2560 and 3440 for owner review; no change made yet. |
 | RR-13 | Safari (WebKit) in the screen guard | Medium | M | Approved | Owner approved, 30 Nov 2026. Owner approved local WebKit download. Separate WebKit project and baseline key added; local HTTP navigation strips only the production HTTPS-upgrade directive so assets load correctly. Pinned Linux run [46256910676](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46256910676) passed from exact source `613c7ee6be634087dfbe750022216dd8125f2225`; its artifact adds 173 Safari entries and changes no Chromium entries. Safari has its own CI job. |
 | RR-14 | Screenshot comparisons at laptop sizes | Medium | S | Done | `rendering/release-a`, 26 Nov 2026: `laptop` visual project at 1366x657 |
 | RR-15 | Seasonal slide checklist | High | S | Done | `rendering/release-a`, 26 Nov 2026: CONTENT_GUIDE checklist and `scripts/fake-time.mjs` |
@@ -301,6 +301,8 @@ high-resolution photo for the Leadership and Blog heroes if the owner agrees.
 
 **Done when.** No R6 entries remain in the baseline.
 
+**30 November 2026.** Code fix: the homepage slide photos used `sizes="100vw"`, but on screens narrower than 16:9 they render 16/9 of the screen height wide; they now use `(max-aspect-ratio: 16/9) 178vh, 100vw` (`WIDE_PHOTO_SIZES`). The Guidance background covers its whole section, so it uses `(max-width: 768px) 300vw, 100vw`. At 390x844 (3x) the Ratha Yatra slide now downloads 1,962px instead of 1,170px and the Guidance background 1,350px instead of 1,200px: both the full original. The photo request is in `docs/PHOTO_REQUEST.md`.
+
 ### RR-10 Subject boxes for every hero photo
 
 **Problem.** Only the homepage slides declare their subjects, so R5 cannot
@@ -320,6 +322,8 @@ commit keeps reviews simple.
 **Done when.** Every hero photo with a subject declares it, and R5 is clean.
 
 **Depends on.** RR-01 (to settle the approach on the hardest image first).
+
+**30 November 2026.** Subject boxes added to 14 heroes (Blog and both stories, Donate, Festivals, Gaura Purnima, Janmashtami, Radhashtami, Leadership, Learn, Food For Life, HKTC Juja, HKTC Apply, Serve). Not marked, no single subject: Media (camera still life), Thika Farm (landscape), HKTC Nairobi (hall of small faces). The guard then found 101 of 190 checks with a covered or cropped face. Owner preference (RR-01): words over faces stay. Crops were moved where a face was cut off, only at the measured sizes: Leadership `max-sm:object-[95%_center]` (Srila Prabhupada was 100% cropped on phones), Janmashtami `sm:object-[center_15%]` (Mother Yashoda 48-100% cut on laptops and desktops), Blog and Jharikhanda story `min-[1600px]:object-[center_37%]`, HKTC Juja `min-[1600px]:object-[center_20%]`, Learn `min-[1600px]:object-[center_40%]!`. Remaining cropped entries are 12-28% (Janmashtami Yashoda on phones, as before; Leadership at 768; Blog at 1440-1536; Juja at 1536). Ultra-wide-only crops (Gaura Purnima, Serve, Donate) are left for RR-12.
 
 ### RR-15 Seasonal slide checklist
 

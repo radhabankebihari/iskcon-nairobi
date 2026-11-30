@@ -182,8 +182,9 @@ export default function LearnPage() {
         subtitle="Spiritual Education"
         description="All our philosophy is Prabhupada-centered: rooted in Srila Prabhupada's books, the teachings of the Goswamis, and practical devotional life."
         image="/images/learn/krishna-student-refined-optimized.webp"
+        imageSubject="0.48 0.37 0.58 0.55, 0.26 0.14 0.35 0.33, 0.69 0.22 0.79 0.40"
         imageAlt="A devotional painting of young Krishna with Yashoda and Balarama in Vrindavan"
-        imageClassName="sm:object-[center_20%]"
+        imageClassName="sm:object-[center_20%] min-[1600px]:object-[center_40%]!"
         className="sm:min-h-[500px]"
       />
 

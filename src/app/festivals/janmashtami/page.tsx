@@ -73,7 +73,8 @@ export default function JanmashtamiPage() {
         subtitle="Appearance of Lord Krishna"
         description="The biggest celebration of the year at ISKCON Nairobi, honouring the divine appearance of Lord Krishna with worship, kirtan, drama, service, and prasadam."
         image="/images/festivals/janmashtami-child-krishna-butter.webp"
-        imageClassName="max-sm:object-[72%_center]"
+        imageSubject="0.48 0.23 0.62 0.44, 0.72 0.10 0.86 0.30"
+        imageClassName="max-sm:object-[72%_center] sm:object-[center_15%]"
         height="lg"
         className="festival-page-hero"
       />

@@ -118,6 +118,10 @@ const baseHeroImages: HeroImage[] = [
 // held sideways (landscape, 520px tall or less) gets the wide photo instead.
 const PHONE_PHOTO_MEDIA = "(max-width: 900px) and (orientation: portrait), (max-width: 900px) and (min-height: 520.02px)";
 
+// RR-08: a wide photo on a screen narrower than 16:9 is scaled to the screen's
+// height and cropped at the sides, so it renders 16/9 of the height wide.
+const WIDE_PHOTO_SIZES = "(max-aspect-ratio: 16/9) 178vh, 100vw";
+
 function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean }) {
   const style = {
     objectPosition: image.position,
@@ -132,12 +136,12 @@ function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean })
   };
 
   if (!image.mobileSrc) {
-    return <Image src={image.src} alt={image.alt} fill sizes="100vw" loading={isFirst ? "eager" : "lazy"} fetchPriority={isFirst ? "high" : "auto"} className={className} style={style} {...subject} />;
+    return <Image src={image.src} alt={image.alt} fill sizes={WIDE_PHOTO_SIZES} loading={isFirst ? "eager" : "lazy"} fetchPriority={isFirst ? "high" : "auto"} className={className} style={style} {...subject} />;
   }
 
   // Art direction: phones get a separately composed hero image.
   const common = { alt: image.alt, fill: true, sizes: "100vw", loading: isFirst ? "eager" : "lazy", fetchPriority: isFirst ? "high" : "auto" } as const;
-  const { props: desktop } = getImageProps({ ...common, src: image.src });
+  const { props: desktop } = getImageProps({ ...common, sizes: WIDE_PHOTO_SIZES, src: image.src });
   const { props: mobile } = getImageProps({ ...common, src: image.mobileSrc });
 
   return (

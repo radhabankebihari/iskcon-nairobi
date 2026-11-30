@@ -7,7 +7,8 @@ export default function LeadershipSection() {
   return (
     <section id="guidance-vision" className="relative scroll-mt-24 overflow-hidden bg-temple-brown pt-10 pb-section text-sand sm:pt-[clamp(2rem,4vw,4rem)] sm:pb-[clamp(2rem,4vw,4rem)]">
       <div className="absolute inset-0">
-        <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+        {/* RR-08: this background covers the whole section, which is far taller than wide on phones. */}
+        <Image width={1600} height={1200} sizes="(max-width: 768px) 300vw, 100vw"
           src="/images/prabhupada/prabhupada-golden-gate-kirtan.jpg"
           alt=""
           className="h-full w-full object-cover opacity-[0.26]"

@@ -180,6 +180,7 @@ export default function FestivalsPage() {
         subtitle="Temple Festivals"
         description="Celebrate Lord Krishna, Lord Jagannath, Sri Chaitanya Mahaprabhu, and the holy name with Nairobi's devotional community."
         image="/images/festivals/kirtan-safari-gathering-original.jpg"
+        imageSubject="0.50 0.39 0.57 0.50"
         imageAlt="Devotees singing and raising their hands in kirtan at ISKCON Nairobi"
         imageClassName="brightness-[1.04] contrast-[1.05] saturate-[.94]"
         imageOverlayClassName="bg-gradient-to-b from-black/40 via-black/10 to-black/55"

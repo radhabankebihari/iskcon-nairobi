@@ -30,6 +30,7 @@ export default function DonatePage() {
         subtitle="Give With Purpose"
         description="Your gift sustains daily worship, prasadam for those who need it, cow care, students, and festivals open to all of Nairobi."
         image="/images/donate/main-altar-offering.webp"
+        imageSubject="0.25 0.30 0.36 0.42, 0.58 0.30 0.77 0.42"
         facts={[`M-Pesa Paybill ${templeGiving.mpesaPaybill}`, `Account ${templeGiving.mpesaAccount}`, "Receipts on request"]}
       />
 

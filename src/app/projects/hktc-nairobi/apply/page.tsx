@@ -18,6 +18,7 @@ export default function HktcApplyPage() {
         subtitle="Study Interest"
         description="Tell the education team which course or study pathway you are interested in."
         image="/images/hktc/hktc-nairobi-student-class.jpg"
+        imageSubject="0.41 0.42 0.47 0.54, 0.50 0.47 0.57 0.58"
         imageAlt="HKTC Nairobi students studying together"
         height="sm"
       />

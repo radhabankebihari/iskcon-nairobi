@@ -67,6 +67,7 @@ export default function AdhivasaBlogPage() {
         subtitle="Temple Journal"
         description="Sri Nama Sankirtana Adhivasa - Vrindavana Dasa Thakura's evening summons to the Vaishnavas, sung on the eve of every great kirtana."
         image={heroImage}
+        imageSubject="0.49 0.27 0.58 0.37"
         height="md"
         className="sm:min-h-[500px]"
       />
