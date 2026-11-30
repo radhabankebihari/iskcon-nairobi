@@ -447,9 +447,8 @@
     "R9-floating-overlap": 1
   },
   "phone-360 /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
     "R6-image-too-small": 1,
-    "R9-floating-overlap": 2
+    "R9-floating-overlap": 1
   },
   "phone-360 /festivals/kirtan-safari": {
     "R6-image-too-small": 1,
@@ -549,7 +548,6 @@
     "R9-floating-overlap": 1
   },
   "phone-390 /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
     "R6-image-too-small": 1
   },
   "phone-390 /festivals/kirtan-safari": {
@@ -650,8 +648,7 @@
     "R9-floating-overlap": 1
   },
   "phone-430 /festivals/kartik": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-430 /festivals/kirtan-safari": {
     "R6-image-too-small": 1,
@@ -720,41 +717,25 @@
     "R6-image-too-small": 3
   },
   "phone-landscape /about": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-landscape /blog": {
-    "R6-image-too-small": 2,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "phone-landscape /blog/jharikhanda-forest-kirtan-safari": {
-    "R6-image-too-small": 2,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "phone-landscape /blog/sri-nama-sankirtana-adhivasa": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-landscape /contact": {
     "R9-floating-overlap": 1
   },
-  "phone-landscape /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
-    "R6-image-too-small": 1
-  },
-  "phone-landscape /guest-house": {
-    "R9-floating-overlap": 1
-  },
   "phone-landscape /leadership": {
-    "R6-image-too-small": 4,
-    "R9-floating-overlap": 1
-  },
-  "phone-landscape /learn": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 4
   },
   "phone-landscape /media": {
-    "R6-image-too-small": 2,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "phone-landscape /offline": {
     "R4-action-below-first-screen": 1
@@ -763,26 +744,16 @@
     "R9-floating-overlap": 1
   },
   "phone-landscape /projects": {
-    "R6-image-too-small": 4,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 4
   },
   "phone-landscape /projects/food-for-life": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
-  },
-  "phone-landscape /projects/hktc-juja": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-landscape /projects/hktc-nairobi": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-landscape /projects/thika-farm": {
-    "R6-image-too-small": 11,
-    "R9-floating-overlap": 1
-  },
-  "phone-landscape /serve": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 10
   },
   "phone-landscape /srila-prabhupada": {
     "R4-action-below-first-screen": 1,
@@ -836,7 +807,6 @@
     "R6-image-too-small": 1
   },
   "reflow-320 /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
     "R6-image-too-small": 1,
     "R9-floating-overlap": 1
   },
@@ -1027,7 +997,7 @@
     "R9-floating-overlap": 1
   },
   "tablet-air-landscape /media": {
-    "R6-image-too-small": 28
+    "R6-image-too-small": 22
   },
   "tablet-air-landscape /projects": {
     "R6-image-too-small": 4,
@@ -1149,7 +1119,7 @@
     "R9-floating-overlap": 2
   },
   "tablet-pro /projects/hktc-nairobi/apply": {
-    "R9-floating-overlap": 2
+    "R9-floating-overlap": 1
   },
   "tablet-pro /projects/thika-farm": {
     "R6-image-too-small": 2
@@ -1476,8 +1446,8 @@
     "R9-floating-overlap": 1
   },
   "webkit phone-360 /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
-    "R6-image-too-small": 1
+    "R6-image-too-small": 1,
+    "R9-floating-overlap": 1
   },
   "webkit phone-360 /festivals/kirtan-safari": {
     "R6-image-too-small": 1
@@ -1543,39 +1513,17 @@
   "webkit phone-landscape /": {
     "R5-subject-cropped": 3
   },
-  "webkit phone-landscape /about": {
-    "R9-floating-overlap": 1
-  },
   "webkit phone-landscape /blog": {
-    "R6-image-too-small": 2,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "webkit phone-landscape /blog/jharikhanda-forest-kirtan-safari": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /blog/sri-nama-sankirtana-adhivasa": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "webkit phone-landscape /contact": {
     "R9-floating-overlap": 1
   },
-  "webkit phone-landscape /festivals/kartik": {
-    "R4-action-below-first-screen": 1,
-    "R6-image-too-small": 1
-  },
-  "webkit phone-landscape /guest-house": {
-    "R9-floating-overlap": 1
-  },
   "webkit phone-landscape /leadership": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /learn": {
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /media": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "webkit phone-landscape /offline": {
     "R4-action-below-first-screen": 1
@@ -1584,21 +1532,10 @@
     "R9-floating-overlap": 1
   },
   "webkit phone-landscape /projects": {
-    "R6-image-too-small": 2,
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /projects/food-for-life": {
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /projects/hktc-juja": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 2
   },
   "webkit phone-landscape /projects/thika-farm": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /serve": {
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "webkit phone-landscape /srila-prabhupada": {
     "R4-action-below-first-screen": 1,
@@ -1606,9 +1543,6 @@
     "R9-floating-overlap": 1
   },
   "webkit phone-landscape /terms": {
-    "R9-floating-overlap": 1
-  },
-  "webkit phone-landscape /visit": {
     "R9-floating-overlap": 1
   },
   "webkit tablet-landscape /": {
@@ -1690,7 +1624,7 @@
   },
   "webkit tablet-landscape /projects/hktc-nairobi": {
     "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R9-floating-overlap": 2
   },
   "webkit tablet-landscape /projects/hktc-nairobi/apply": {
     "R9-floating-overlap": 1
