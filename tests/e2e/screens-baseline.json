@@ -447,8 +447,7 @@
     "R9-floating-overlap": 1
   },
   "phone-360 /festivals/kartik": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "phone-360 /festivals/kirtan-safari": {
     "R6-image-too-small": 1,
@@ -713,7 +712,8 @@
     "R6-image-too-small": 1
   },
   "phone-landscape /": {
-    "R5-subject-cropped": 3,
+    "R5-subject-covered": 1,
+    "R5-subject-cropped": 1,
     "R6-image-too-small": 3
   },
   "phone-landscape /about": {
@@ -807,8 +807,7 @@
     "R6-image-too-small": 1
   },
   "reflow-320 /festivals/kartik": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "reflow-320 /festivals/kirtan-safari": {
     "R6-image-too-small": 1
@@ -1446,8 +1445,7 @@
     "R9-floating-overlap": 1
   },
   "webkit phone-360 /festivals/kartik": {
-    "R6-image-too-small": 1,
-    "R9-floating-overlap": 1
+    "R6-image-too-small": 1
   },
   "webkit phone-360 /festivals/kirtan-safari": {
     "R6-image-too-small": 1
@@ -1511,7 +1509,8 @@
     "R6-image-too-small": 1
   },
   "webkit phone-landscape /": {
-    "R5-subject-cropped": 3
+    "R5-subject-covered": 1,
+    "R5-subject-cropped": 1
   },
   "webkit phone-landscape /blog": {
     "R6-image-too-small": 2
@@ -1603,7 +1602,7 @@
     "R9-floating-overlap": 1
   },
   "webkit tablet-landscape /media": {
-    "R9-floating-overlap": 2
+    "R9-floating-overlap": 1
   },
   "webkit tablet-landscape /offline": {
     "R9-floating-overlap": 1
