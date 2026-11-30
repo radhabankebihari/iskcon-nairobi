@@ -87,6 +87,7 @@ export default function KirtanSafariArchive() {
         .ks-archive-eyebrow{color:#d4aa63;font:800 0.75rem/1 var(--font-body,sans-serif);letter-spacing:.2em;text-transform:uppercase}
         .ks-archive-intro>p,.ks-future-grid>div>p{margin-bottom:.9rem}
         @media (min-height:700px), (max-aspect-ratio:4/3) and (min-width:321px){.ks-archive-hero{padding-top:0}}
+        @media (max-height:519.98px){.ks-archive-hero{padding-top:calc(var(--site-solid-header-height,51px) + 1rem)}.ks-archive-hero-copy{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:1.25rem}.ks-archive-hero h1{font-size:clamp(2rem,min(9vw,11vh),7rem)}.ks-archive-actions{order:1;margin-top:1rem}.ks-archive-hero-copy>span,.ks-archive-hero-copy>.mt-2{order:2}.ks-archive-hero-copy>span{margin-top:1rem}}
       `}</style>
     </div>
   );

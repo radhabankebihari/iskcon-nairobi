@@ -18,7 +18,7 @@ when you start and when you finish.
 | RR-03 | Kirtan Safari headline below the header | Critical | S | In review | Both heroes now reserve the header only on short landscape screens; the archive also keeps padding at measured 320x568. The Kirtan Safari guard passes 34/34. Fresh `origin/main` comparison: tablet hero is unchanged; landscape and laptop hero differences remain. The tablet full-page screenshot still differs solely from RR-09's larger checkbox (75/78 pass). |
 | RR-04 | Compact header on short desktop screens | High | M | In review | Owner approved, 29 Nov 2026. Header 63px instead of 105px on screens 1024px+ wide and under 800px tall; taller screens unchanged. Linux baseline pending. |
 | RR-05 | Page heroes sized by height too | High | M | In review | Owner approved, 30 Nov 2026. Sideways phones: page heroes fit one screen with the headline sized by height. Tall monitors: short hero up to 560px. All other sizes unchanged. Linux baseline pending. |
-| RR-06 | Festival heroes: buttons on the first screen | High | S | To do | After RR-05 |
+| RR-06 | Festival heroes: buttons on the first screen | High | S | In review | Owner approved, 30 Nov 2026. Festival calls to action on the first screen on phones and sideways phones; Kartik countdown kept clear of the WhatsApp button. Laptops, desktops and tablets unchanged. Linux baseline pending. |
 | RR-07 | WhatsApp button clear of content | Medium | S | In review | Owner, 29 Nov 2026: keep the floating button exactly as it is; move what it covers instead. Scroll cue, footer and landscape-phone page heroes now clear it at every measured size, with no change at 1440px and wider. Linux baseline recorded from exact source `3315c64` (runs [46291710637](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46291710637) Chromium, [46291714382](https://github.com/radhabankebihari/iskcon-nairobi/actions/runs/46291714382) WebKit): R9 down by 240 entries in Chromium and 94 in WebKit; the 7 Windows-only entries do not occur on Linux. One unrelated rise: Chromium `tablet-air-landscape /media` R6 22 to 28 (gallery images loaded at measuring time; RR-07 changes nothing on that page at 1180px but footer spacing). RR-04 and RR-05 not yet in this baseline. |
 | RR-08 | Replace or reframe low-resolution photos | High | M | Waiting on photos | Owner to request originals |
 | RR-09 | Tap targets of at least 24px | Medium | S | In review | `rendering/release-a` (`435f176`): 5 links fixed and the checkbox made 24px; most of the R8 drop came from the guard change `062e7c2`. The original guard recorded 22 R8 tap-target findings on Kirtan Safari at 768x1024. The larger checkbox changes the tablet form height by 7px and accounts for the remaining tablet visual comparison failure; close-up screenshots sent for owner approval. |
@@ -219,6 +219,30 @@ festival routes in `src/app/festivals/`.
 block or move it below the buttons.
 
 **Done when.** No R3 or R4 entries for any festival page at any size.
+
+**Measured first, 30 November 2026** (6 festival pages at 19 sizes). Kartik's
+buttons started up to 187px below the first screen on 320-390px phones and on
+phones held sideways. Kirtan Safari's buttons were below the screen on
+sideways phones, and at 568x320 its headline sat under the header. Janmashtami
+and Radhashtami copy overflowed at 568x320. Gaura Purnima and the Festivals
+listing already passed.
+
+**Built; owner approved the screenshots on 30 November 2026 (RG-6).**
+- Kartik, under `md` and under `max-ht-sm`: the buttons come straight after the
+  tagline; the countdown and lamp times follow. The countdown block keeps 48px
+  clear on the right under `md`, so the WhatsApp button (RR-07) never covers it
+  when it ends at the foot of the first screen. Sideways, the headline is sized
+  by height and the top padding is the solid header plus 1rem.
+- Kirtan Safari, under 520px tall: top padding of the solid header plus 1rem,
+  headline sized by height, buttons before the thank-you text.
+- `.festival-page-hero` (Janmashtami, Radhashtami) on phones under 520px tall:
+  no minimum height on the copy and the headline sized by height.
+
+Result: every festival call to action is on the first screen at every measured
+size. 104 of 114 page and size combinations measured identically, including
+every laptop, desktop (1920x1030 too) and tablet. The screen guard passes all
+102 festival checks. Text below the buttons (lamp times, thank-you note) may
+continue below the first screen, as intended.
 
 ### RR-08 Replace or reframe low-resolution photos
 
