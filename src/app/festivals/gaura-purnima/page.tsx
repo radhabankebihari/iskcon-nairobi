@@ -27,6 +27,7 @@ export default function GauraPurnimaPage() {
         subtitle="Appearance of Sri Chaitanya"
         description={description}
         image="/images/festivals/gaura-purnima-child-nimai.webp"
+        imageSubject="0.61 0.25 0.71 0.40"
         height="lg"
       />
       <section className="py-section bg-temple-bg">

@@ -184,6 +184,8 @@ export default function JharikhandaBlogPage() {
         subtitle="Temple Journal"
         description="Sri Chaitanya Mahaprabhu and the animals of Jharikhanda, retold from Chaitanya-caritamrita, Madhya-lila 17."
         image={heroImage}
+        imageClassName="min-[1600px]:object-[center_37%]"
+        imageSubject="0.40 0.36 0.50 0.45"
         height="md"
         className="sm:min-h-[500px]"
       />

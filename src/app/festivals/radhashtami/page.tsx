@@ -73,6 +73,7 @@ export default function RadhashtamiPage() {
         subtitle="Appearance of Srimati Radharani"
         description="A sacred festival honouring Srimati Radharani, the supreme devotee of Krishna and the compassionate doorway to pure devotional service."
         image="/images/festivals/radhashtami-childhood-sakhis.webp"
+        imageSubject="0.52 0.20 0.63 0.40"
         imageClassName="object-[center_8%] max-sm:object-[72%_center]"
         height="lg"
         className="festival-page-hero"

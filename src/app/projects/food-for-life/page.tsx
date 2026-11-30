@@ -20,6 +20,7 @@ export default function FoodForLifePage() {
         subtitle="Prasādam Distribution"
         description="Thousands of free sanctified meals distributed every month across Nairobi - driven by compassion, sustained by community."
         image="/images/food-for-life/prasadam-students.jpg"
+        imageSubject="0.45 0.38 0.52 0.50, 0.57 0.38 0.63 0.50"
         height="md"
         className="sm:min-h-[500px]"
       />

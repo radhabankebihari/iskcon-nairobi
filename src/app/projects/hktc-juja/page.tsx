@@ -19,6 +19,8 @@ export default function HKTCJujaPage() {
         subtitle="Student & Community Outreach"
         description="Devotional outreach for students and families around Juja, with classes, kirtan, prasadam, and spiritual mentorship."
         image="/images/hktc/hktc-juja-class.jpg"
+        imageClassName="min-[1600px]:object-[center_20%]"
+        imageSubject="0.40 0.18 0.48 0.36"
         height="md"
         className="sm:min-h-[500px]"
       />

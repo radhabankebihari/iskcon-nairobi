@@ -139,8 +139,8 @@ export default function Footer() {
 
       <div className="h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
-      <div className="content-width section-padding pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="content-width section-padding pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] min-[640px]:max-[1023px]:pb-[4.75rem]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 min-[1024px]:max-[1439px]:pr-[60px]">
           <p className="text-center font-body text-white/70 text-xs sm:text-left">
             © {new Date().getFullYear()} ISKCON Nairobi. All rights reserved.
           </p>

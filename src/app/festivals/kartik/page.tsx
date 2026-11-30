@@ -205,17 +205,19 @@ export default function KartikPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#120c08] via-[#120c08]/55 to-transparent md:bg-gradient-to-r md:from-[#120c08]/95 md:via-[#120c08]/55 md:to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#120c08] to-transparent" />
 
-        <div className="content-width section-padding relative z-10 pb-12 pt-[55svh] md:pb-16 md:pt-36">
-          <div className="max-w-xl">
+        <div className="content-width section-padding relative z-10 pb-12 pt-[55svh] md:pb-16 md:pt-36 max-ht-sm:pt-[calc(var(--site-solid-header-height,51px)+1rem)] max-ht-sm:pb-6">
+          {/* RR-06: on phones and short screens the buttons come straight after the
+              tagline, so they are on the first screen; the lamp days follow. */}
+          <div className="flex max-w-xl flex-col">
             <p className="font-body text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">Damodara month · {range}</p>
-            <h1 className="mt-4 font-display text-[clamp(2.9rem,12vw,5.75rem)] font-medium leading-[0.95] text-white">
+            <h1 className="mt-4 font-display text-[clamp(2.9rem,12vw,5.75rem)] font-medium leading-[0.95] text-white max-ht-sm:text-[clamp(2.25rem,13vh,3.5rem)]">
               Kartik
             </h1>
             <p className="mt-3 font-editorial text-xl italic text-festival-cream/90 sm:text-2xl">
               A month of lamps for the Lord who let love bind Him.
             </p>
 
-            <div className="mt-8 border-l border-gold/40 pl-5">
+            <div className="mt-8 border-l border-gold/40 pl-5 max-md:order-2 max-md:pr-12 max-ht-sm:order-2">
               <p className="font-body text-sm font-semibold text-white">{status}</p>
               {season && (
                 <div className="mt-3">
@@ -228,11 +230,11 @@ export default function KartikPage() {
                 <strong className="text-white">{KARTIK_LAMP_TIMES[1]}</strong>. Lamps are provided at the temple.
               </p>
             </div>
-            <div className="mt-2">
+            <div className="mt-2 max-md:order-3 max-ht-sm:order-3">
               <SharePageButton title="Kartik, the Month of Damodara" text="Daily lamp offerings at 7:30 AM and 7:30 PM, 26 Oct – 24 Nov" label="Share Kartik" />
             </div>
 
-            <div className="mt-2 flex flex-wrap gap-3">
+            <div className="mt-2 flex flex-wrap gap-3 max-md:order-1 max-md:mt-6 max-md:pr-12 max-ht-sm:order-1 max-ht-sm:mt-5">
               <a href="#damodarastakam" className="btn-primary">
                 Sing the Damodarastakam
               </a>
@@ -345,7 +347,7 @@ export default function KartikPage() {
                 href={templeInfo.mapUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 font-body text-sm font-semibold text-gold-light underline-offset-4 hover:underline"
+                className="tap-target mt-8 inline-flex items-center gap-2 font-body text-sm font-semibold text-gold-light underline-offset-4 hover:underline"
               >
                 <MapPin size={16} aria-hidden="true" /> {templeInfo.shortAddress}
               </a>
@@ -503,7 +505,7 @@ export default function KartikPage() {
                 </p>
                 <Link
                   href="/festivals"
-                  className="mt-6 inline-flex items-center gap-2 font-body text-sm font-semibold text-gold-light underline-offset-4 hover:underline"
+                  className="tap-target mt-6 inline-flex items-center gap-2 font-body text-sm font-semibold text-gold-light underline-offset-4 hover:underline"
                 >
                   Full festival calendar <ArrowRight size={15} aria-hidden="true" />
                 </Link>

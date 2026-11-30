@@ -151,7 +151,7 @@ export default function Navigation() {
           "site-nav fixed top-0 left-0 right-0 z-50 border-b px-5 shadow-none transition-all duration-300 max-[900px]:px-0",
           solidNav
             ? "bg-dusk/90 border-gold/25 py-2 backdrop-blur-[14px] shadow-lg"
-            : "border-transparent !bg-transparent py-[18px] !shadow-none backdrop-blur-0 max-[900px]:py-3",
+            : "border-transparent !bg-transparent py-[18px] !shadow-none backdrop-blur-0 max-[900px]:py-3 desk-short:py-2",
           isOpen && "bg-dusk/95 border-gold/25"
         )}
       >
@@ -167,7 +167,7 @@ export default function Navigation() {
                   "nav-brand-logo -translate-y-[2px] min-[901px]:-translate-y-[3px] transition-[width,height,transform] duration-300 [filter:saturate(1.08)_contrast(1.12)]",
                   solidNav
                     ? "h-[46px] w-[50px] max-[900px]:h-[42px] max-[900px]:w-[45px]"
-                    : "h-[68px] w-[73px] max-[900px]:h-[48px] max-[900px]:w-[52px]"
+                    : "h-[68px] w-[73px] max-[900px]:h-[48px] max-[900px]:w-[52px] desk-short:h-[46px] desk-short:w-[50px]"
                 )}
               />
               <span
@@ -190,7 +190,7 @@ export default function Navigation() {
               </span>
             </Link>
 
-            <div className="hidden xl:flex items-center gap-6">
+            <div className="hidden nav-full:flex items-center gap-6">
               {primaryNavigation.map((item) => (
                 <Link
                   key={item.href}
@@ -215,7 +215,7 @@ export default function Navigation() {
                 ref={menuToggleRef}
                 onClick={() => setIsOpen(!isOpen)}
                 className={cn(
-                  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-gold/60 bg-dusk/45 p-0 text-gold shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-sm transition-colors hover:border-gold/80 hover:bg-dusk/65 xl:hidden",
+                  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[3px] border border-gold/60 bg-dusk/45 p-0 text-gold shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-sm transition-colors hover:border-gold/80 hover:bg-dusk/65 nav-full:hidden",
                   isOpen && "bg-dusk/70"
                 )}
                 aria-expanded={isOpen}
@@ -255,7 +255,7 @@ export default function Navigation() {
         aria-modal="true"
         aria-label="Site menu"
         className={cn(
-          "xl:hidden fixed inset-0 z-[70] transition-all duration-500",
+          "nav-full:hidden fixed inset-0 z-[70] transition-all duration-500",
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         )}
       >

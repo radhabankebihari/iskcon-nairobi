@@ -24,6 +24,8 @@ export default function LeadershipPage() {
         subtitle="Guidance Structure"
         description="ISKCON Nairobi carries Srila Prabhupada's vision through senior spiritual guidance and a practical departmental service model."
         image="/images/leadership/prabhupad-initiation.jpg"
+        imageClassName="max-sm:object-[95%_center]"
+        imageSubject="0.79 0.36 0.94 0.57"
         height="md"
         className="sm:min-h-[500px]"
       />

@@ -6,7 +6,8 @@
   mask-image: linear-gradient(to bottom, transparent, #000 48px);
 }
 
-@media (min-width: 641px) and (max-width: 900px) {
+@media (min-width: 641px) and (max-width: 900px) and (orientation: portrait),
+  (min-width: 641px) and (max-width: 900px) and (min-height: 520.02px) {
   .home-hero [data-gita-image="true"] .hero-bg-image {
     object-position: center top !important;
   }
@@ -19,7 +20,9 @@
   }
 }
 
-@media (max-width: 640px) {
+/* RR-01: phones held sideways use the wide photo and its desktop position. */
+@media (max-width: 640px) and (orientation: portrait),
+  (max-width: 640px) and (min-height: 520.02px) {
   .home-hero .hero-bg-image {
     object-position: var(--hero-mobile-position) !important;
   }

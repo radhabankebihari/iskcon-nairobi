@@ -1,0 +1,46 @@
+name: Rendering baseline (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Exact commit to measure
+        required: true
+        type: string
+      browser:
+        description: Browser baseline to record
+        required: true
+        type: choice
+        options:
+          - chromium
+          - webkit
+
+jobs:
+  record-linux-baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ inputs.browser }}
+      - run: npm run build
+      - run: npm run test:screens:update
+        if: inputs.browser == 'chromium'
+        env:
+          ANALYTICS_DISABLED: "true"
+      - run: npx playwright test tests/e2e/screens.spec.ts --project=webkit --grep-invert @screens-full --update-snapshots
+        if: inputs.browser == 'webkit'
+        env:
+          ANALYTICS_DISABLED: "true"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rendering-baseline-linux-${{ inputs.browser }}
+          path: tests/e2e/screens-baseline.json
+          retention-days: 14

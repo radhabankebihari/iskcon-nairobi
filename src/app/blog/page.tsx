@@ -28,6 +28,8 @@ export default function BlogPage() {
         subtitle="Temple Journal"
         description="A quieter space for the meaning behind festivals, scriptural themes, temple culture, and the living practice of Krishna consciousness in Nairobi."
         image="/images/blog/jharikhanda-mahaprabhu-animals.jpeg"
+        imageClassName="min-[1600px]:object-[center_37%]"
+        imageSubject="0.40 0.36 0.50 0.45"
         height="md"
         className="sm:min-h-[500px]"
       />

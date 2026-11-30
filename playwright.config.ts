@@ -36,6 +36,11 @@ export default defineConfig({
       name: "desktop",
       use: { viewport: { width: 1440, height: 900 } },
     },
+    {
+      name: "webkit",
+      testMatch: "**/screens.spec.ts",
+      use: { browserName: "webkit", viewport: { width: 1440, height: 900 } },
+    },
     // Screenshot-only sizes, because much of the site's CSS targets these widths.
     {
       name: "tablet",
@@ -46,6 +51,20 @@ export default defineConfig({
       name: "landscape",
       grep: /@visual/,
       use: { viewport: { width: 812, height: 375 }, isMobile: true, hasTouch: true },
+    },
+    // The most common laptop: short for its width, where layouts break first
+    // (docs/RENDERING_RULES.md).
+    {
+      name: "laptop",
+      grep: /@visual/,
+      use: { viewport: { width: 1366, height: 657 } },
+    },
+    // The owner's own desktop. Release gate RG-1: nothing may change here
+    // unless a repair task calls for it (docs/RENDERING_RULES.md).
+    {
+      name: "owner-desktop",
+      grep: /@visual/,
+      use: { viewport: { width: 1920, height: 1030 } },
     },
   ],
   webServer: {
