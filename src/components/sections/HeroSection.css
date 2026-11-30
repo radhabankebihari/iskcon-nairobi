@@ -2,10 +2,8 @@
   background: #241713;
 }
 
-.home-hero [data-gita-image="true"] .hero-bg-image {
-  mask-image: linear-gradient(to bottom, transparent, #000 48px);
-}
-
+/* The Gita photo fills the whole hero like every other slide: no top fade and
+   no dark band above it (owner decision, 30 Nov 2026). */
 @media (min-width: 641px) and (max-width: 900px) and (orientation: portrait),
   (min-width: 641px) and (max-width: 900px) and (min-height: 520.02px) {
   .home-hero [data-gita-image="true"] .hero-bg-image {
@@ -13,10 +11,13 @@
   }
 }
 
-@media (min-width: 641px) {
-  .home-hero [data-gita-image="true"] .hero-bg-image {
-    top: 80px !important;
-    height: calc(100% - 80px) !important;
+/* On phones the Deity photo has Krishna on the left, so the left-side shading
+   is left off for that slide (owner decision, 1 Dec 2026). Same media as
+   PHONE_PHOTO_MEDIA in HeroSection.tsx. */
+@media (max-width: 900px) and (orientation: portrait),
+  (max-width: 900px) and (min-height: 520.02px) {
+  .home-hero[data-deity-slide="true"] .hero-shade-left {
+    opacity: 0;
   }
 }
 
