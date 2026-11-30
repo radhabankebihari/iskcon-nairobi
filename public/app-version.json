@@ -1,11 +1,11 @@
 {
-  "version": "1.3.6",
-  "name": "Temple Voice Refinement",
-  "publishedAt": "2026-11-10",
+  "version": "1.4.0",
+  "name": "Every Screen Repairs",
+  "publishedAt": "2026-11-30",
   "updateMode": "silent",
-  "summary": "Clearer temple-led copy for HKTC, festivals, learning, and Gaura Purnima.",
+  "summary": "The site fits laptops, tablets and phones held either way, with faces kept in view and sharper photos.",
   "highlights": [
-    "HKTC history and student life told in the temple's voice",
-    "Clearer festival, book, and programme information"
+    "Menu, headings and buttons fit short laptops and sideways phones",
+    "Page photos keep faces in view, and homepage words change with their photo"
   ]
 }
