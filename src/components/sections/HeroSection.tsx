@@ -252,7 +252,7 @@ export default function HeroSection({ now }: { now: number }) {
       {/* Layered overlays for depth */}
       <div className="absolute inset-0 bg-gradient-to-br from-sunset/20 via-primary/10 to-dusk/55 mix-blend-multiply" />
       <div className="absolute inset-0 bg-gradient-to-b from-dusk/30 via-dusk/20 to-dusk/80" />
-      <div className="absolute inset-0 bg-gradient-to-r from-dusk/70 via-dusk/20 to-transparent" />
+      <div className="hero-shade-left absolute inset-0 bg-gradient-to-r from-dusk/70 via-dusk/20 to-transparent transition-opacity duration-2000" />
 
       {/* Subtle gold accent at bottom */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent opacity-60" />

@@ -11,6 +11,16 @@
   }
 }
 
+/* On phones the Deity photo has Krishna on the left, so the left-side shading
+   is left off for that slide (owner decision, 1 Dec 2026). Same media as
+   PHONE_PHOTO_MEDIA in HeroSection.tsx. */
+@media (max-width: 900px) and (orientation: portrait),
+  (max-width: 900px) and (min-height: 520.02px) {
+  .home-hero[data-deity-slide="true"] .hero-shade-left {
+    opacity: 0;
+  }
+}
+
 /* RR-01: phones held sideways use the wide photo and its desktop position. */
 @media (max-width: 640px) and (orientation: portrait),
   (max-width: 640px) and (min-height: 520.02px) {
