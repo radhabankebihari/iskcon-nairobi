@@ -13,7 +13,7 @@ when you start and when you finish.
 | ID | Task | Priority | Size | Status | Branch / notes |
 | --- | --- | --- | --- | --- | --- |
 | G1-G6 | Guardrails: rules, variants, screen guard, baseline, agent pointers | Done first | M | Done | `rendering/release-a`, 26 Nov 2026; baseline to be re-recorded on CI (see `docs/RENDERING_HANDOFF.md`, step 0) |
-| RR-01 | Homepage hero: text off the Deities on laptops | Critical | L | To do | Needs a wide crop, see step 1 |
+| RR-01 | Homepage hero: text off the Deities on laptops | Critical | L | In progress | Sideways phones done and owner approved, 30 Nov 2026: wide photos chosen by screen shape, Deity photo set to the right. Laptops still need a wide crop, see step 1. |
 | RR-02 | Header fits at 1280 to 1359px | Critical | S | In review | `rendering/release-a` (`e06dfe3`): full menu from 1360px (`nav-full`); R2 at 0. Owner approved the menu button at 1280-1359px on 27 Nov 2026. Step 0 visual comparison confirms 1366px keeps the full menu and owner-desktop is unchanged; screenshots sent for final review. |
 | RR-03 | Kirtan Safari headline below the header | Critical | S | In review | Both heroes now reserve the header only on short landscape screens; the archive also keeps padding at measured 320x568. The Kirtan Safari guard passes 34/34. Fresh `origin/main` comparison: tablet hero is unchanged; landscape and laptop hero differences remain. The tablet full-page screenshot still differs solely from RR-09's larger checkbox (75/78 pass). |
 | RR-04 | Compact header on short desktop screens | High | M | In review | Owner approved, 29 Nov 2026. Header 63px instead of 105px on screens 1024px+ wide and under 800px tall; taller screens unchanged. Linux baseline pending. |
@@ -94,6 +94,19 @@ cases of the same cause:
 **Stopgap if the wide crop is not ready.** Under `desk-short` with
 `shape-ultrawide`, use a split layout like The Met: text on a solid dusk panel
 in the left 38%, photo in the right 62%.
+
+**Sideways phones, done first (owner approved the screenshots on 30 November
+2026, RG-6).** The phone photo is now chosen by shape as well as width: it
+serves only when the screen is 900px or narrower and either upright or taller
+than 520px (`PHONE_PHOTO_MEDIA` in `HeroSection.tsx`, also given to the guard
+as `data-subject-alt-media`). A sideways phone therefore gets the wide photo
+with its desktop position; the 640px and 641-900px position rules skip it.
+The wide Deity photo alone put the words over Krishna's face (R5, 31% at
+844x390), so on sideways phones it sits in the right 60% (54% up to 760px
+wide), fading into dark brown on its left, and the description narrows to
+21rem (17rem up to 760px). Faces are clear from 568x320 to 896x414; the Gita
+book now shows in full. Upright phones, tablets and all wider screens
+measured identically. Steps 1-5 below still apply to laptops.
 
 **Done when.** No R5 entries for `/` at any size in the baseline; R4 still
 passes; the accessibility baseline is not worse; the owner has looked at

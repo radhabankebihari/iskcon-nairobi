@@ -114,6 +114,10 @@ const baseHeroImages: HeroImage[] = [
   },
 ];
 
+// RR-01: the portrait phone photo is for upright phones and tablets only. A phone
+// held sideways (landscape, 520px tall or less) gets the wide photo instead.
+const PHONE_PHOTO_MEDIA = "(max-width: 900px) and (orientation: portrait), (max-width: 900px) and (min-height: 520.02px)";
+
 function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean }) {
   const style = {
     objectPosition: image.position,
@@ -124,7 +128,7 @@ function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean })
   const subject = {
     "data-subject": image.subject,
     "data-subject-alt": image.mobileSrc ? image.mobileSubject : undefined,
-    "data-subject-alt-media": image.mobileSrc && image.mobileSubject ? "(max-width: 900px)" : undefined,
+    "data-subject-alt-media": image.mobileSrc && image.mobileSubject ? PHONE_PHOTO_MEDIA : undefined,
   };
 
   if (!image.mobileSrc) {
@@ -138,7 +142,7 @@ function HeroPicture({ image, isFirst }: { image: HeroImage; isFirst: boolean })
 
   return (
     <picture className="contents">
-      <source media="(max-width: 900px)" srcSet={mobile.srcSet} sizes="100vw" />
+      <source media={PHONE_PHOTO_MEDIA} srcSet={mobile.srcSet} sizes="100vw" />
       <img {...desktop} alt={image.alt} className={className} style={{ ...desktop.style, ...style }} {...subject} />
     </picture>
   );
@@ -232,6 +236,7 @@ export default function HeroSection({ now }: { now: number }) {
           key={image.src}
           data-slide-index={i}
           data-gita-image={image.src.includes("bhagavad-gita-hero") ? "true" : undefined}
+          data-deity-image={image.src.includes("hero-radha-bankebihari-official") ? "true" : undefined}
           className={cn(
             "absolute inset-0 transition-opacity duration-2000 ease-in-out",
             i === currentImage ? "opacity-100" : "opacity-0"

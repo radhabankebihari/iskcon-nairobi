@@ -6,7 +6,8 @@
   mask-image: linear-gradient(to bottom, transparent, #000 48px);
 }
 
-@media (min-width: 641px) and (max-width: 900px) {
+@media (min-width: 641px) and (max-width: 900px) and (orientation: portrait),
+  (min-width: 641px) and (max-width: 900px) and (min-height: 520.02px) {
   .home-hero [data-gita-image="true"] .hero-bg-image {
     object-position: center top !important;
   }
@@ -19,7 +20,9 @@
   }
 }
 
-@media (max-width: 640px) {
+/* RR-01: phones held sideways use the wide photo and its desktop position. */
+@media (max-width: 640px) and (orientation: portrait),
+  (max-width: 640px) and (min-height: 520.02px) {
   .home-hero .hero-bg-image {
     object-position: var(--hero-mobile-position) !important;
   }
@@ -110,5 +113,34 @@
 
   .home-hero .hero-bottom {
     padding-bottom: 0.55rem;
+  }
+}
+
+/* RR-01: on a phone held sideways the wide Deity photo sits to the right,
+   fading into the dark on its left, so the words never cross the Deities. */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 520px) {
+  .home-hero [data-deity-image="true"] {
+    background: #1b120e;
+  }
+
+  .home-hero [data-deity-image="true"] .hero-bg-image {
+    left: 40% !important;
+    width: 60% !important;
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+
+  .home-hero[data-deity-slide="true"] .hero-tagline p + p {
+    max-width: 21rem;
+  }
+}
+
+@media (max-width: 760px) and (orientation: landscape) and (max-height: 520px) {
+  .home-hero [data-deity-image="true"] .hero-bg-image {
+    left: 46% !important;
+    width: 54% !important;
+  }
+
+  .home-hero[data-deity-slide="true"] .hero-tagline p + p {
+    max-width: 17rem;
   }
 }
