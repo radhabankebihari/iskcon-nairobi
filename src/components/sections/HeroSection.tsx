@@ -236,7 +236,6 @@ export default function HeroSection({ now }: { now: number }) {
           key={image.src}
           data-slide-index={i}
           data-gita-image={image.src.includes("bhagavad-gita-hero") ? "true" : undefined}
-          data-deity-image={image.src.includes("hero-radha-bankebihari-official") ? "true" : undefined}
           className={cn(
             "absolute inset-0 transition-opacity duration-2000 ease-in-out",
             i === currentImage ? "opacity-100" : "opacity-0"
