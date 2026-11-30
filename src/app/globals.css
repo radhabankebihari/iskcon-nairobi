@@ -60,6 +60,8 @@
 @custom-variant max-ht-md (@media (max-height: 699.98px));
 @custom-variant max-ht-lg (@media (max-height: 859.98px));
 @custom-variant max-ht-xl (@media (max-height: 1079.98px));
+/* Windows under 300px tall: desktop browsers zoomed to 400-500%. */
+@custom-variant max-ht-xs (@media (max-height: 299.98px));
 /* Shapes, by width divided by height. Laptop browsers are usually ultrawide
    (about 2:1), which is where a photo cropped for a 16:9 monitor goes wrong. */
 @custom-variant shape-tall (@media (max-aspect-ratio: 4/5));

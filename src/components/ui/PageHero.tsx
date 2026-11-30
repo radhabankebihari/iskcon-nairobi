@@ -63,7 +63,9 @@ export default function PageHero({
   const compact = variant === "compact" || !image;
   // RR-05: on very short screens (phones turned sideways) the photo hero fills the
   // screen exactly, so its words always end on the first screen.
-  const landscapePhone = "max-ht-sm:h-svh! max-ht-sm:min-h-0! max-ht-sm:max-h-none!";
+  // Below 300px tall (a desktop browser zoomed to 400-500%) the words no longer fit
+  // one screen, so the hero grows to hold them instead of pushing them under the header.
+  const landscapePhone = "max-ht-sm:h-svh! max-ht-sm:min-h-0! max-ht-sm:max-h-none! max-ht-xs:h-auto!";
   const heading = titleAccent ? `${title} ${titleAccent}` : title;
 
   return (
@@ -82,7 +84,7 @@ export default function PageHero({
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
 
       <div
-        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14 max-ht-sm:pt-[calc(var(--site-solid-header-height,51px)+1rem)]! max-ht-sm:pb-6! max-[767px]:max-ht-sm:pr-16!"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
+        className={`relative z-10 flex flex-col ${compact ? "pt-32 pb-10 sm:pt-36 sm:pb-12" : "h-full justify-end pt-32 pb-10 sm:pt-36 sm:pb-14 max-ht-xs:h-auto! max-ht-xs:min-h-svh! max-ht-sm:pt-[calc(var(--site-solid-header-height,51px)+1rem)]! max-ht-sm:pb-6! max-[767px]:max-ht-sm:pr-16!"} section-padding content-width ${contentClassName} ${align === "center" ? "items-center text-center" : ""}`}
       >
         {subtitle && <span className="eyebrow text-gold block mb-3">{subtitle}</span>}
 

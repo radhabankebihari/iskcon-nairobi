@@ -3,9 +3,9 @@
   "name": "Full Gita Slide",
   "publishedAt": "2026-11-30",
   "updateMode": "silent",
-  "summary": "The Bhagavad-gita homepage slide shows its full photo, with no fade or dark band at the top.",
+  "summary": "The Bhagavad-gita homepage slide shows its full photo, and page headings stay readable when a browser is zoomed to 400-500%.",
   "highlights": [
-    "The Gita slide photo fills the whole hero on every screen",
-    "The whole book shows on phones held sideways"
+    "The Gita slide photo fills the whole hero, with the whole book showing on phones held sideways",
+    "Page headings no longer hide behind the logo at very high browser zoom"
   ]
 }
