@@ -23,7 +23,7 @@ export default function LeadershipSection() {
             <SectionHeading accentTone="gold" eyebrow="Guidance & Vision" title="Srila Prabhupada" accent="and Africa's doorway" eyebrowClassName="eyebrow block mb-4 text-gold" titleClassName="section-title-light" />
             <div className="relative mt-6 lg:hidden">
               <div className="relative overflow-hidden border border-gold/20 bg-dusk/92 p-3 shadow-card-hover">
-                <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+                <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
                   src="/images/prabhupada/srila-prabhupada-seated-smiling.jpg"
                   alt="Srila Prabhupada"
                   className="mx-auto aspect-[736/937] max-h-[520px] w-full object-contain opacity-95"
@@ -78,7 +78,7 @@ export default function LeadershipSection() {
           <div className="relative max-lg:hidden">
             <div className="absolute -inset-4 border border-gold/20 max-sm:hidden" />
             <div className="relative overflow-hidden border border-gold/20 bg-dusk/92 p-4 shadow-card-hover">
-              <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+              <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
                 src="/images/prabhupada/srila-prabhupada-seated-smiling.jpg"
                 alt="Srila Prabhupada"
                 className="mx-auto aspect-[736/937] max-h-[720px] w-full object-contain opacity-95"

@@ -80,7 +80,7 @@ export default function GallerySection() {
                   isLead || isWide ? "col-span-2" : ""
                 } ${i === 3 || i === 4 ? "max-sm:hidden" : ""} ${img.className}`}
               >
-                <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+                <Image width={1600} height={1200} sizes={isWide ? "(max-width: 1023px) 100vw, 1216px" : isLead ? "(max-width: 1023px) 100vw, 510px" : "(max-width: 1023px) 50vw, 410px"}
                   src={img.src}
                   alt={img.alt ?? img.caption}
                   className={`h-full w-full object-cover image-grade transition-transform duration-700 ${isLead ? "scale-110 origin-left" : "group-hover:scale-105"} ${img.imageClass}`}

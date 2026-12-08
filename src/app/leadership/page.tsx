@@ -51,7 +51,7 @@ export default function LeadershipPage() {
             <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
               <div className="relative">
                 <div className="absolute -inset-4 border border-gold/20 max-sm:hidden" />
-                <Image width={1600} height={1200} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 38rem"
                   src={featured.image}
                   alt={featured.name}
                   className="relative aspect-[4/5] w-full object-cover object-[center_30%] shadow-card-hover"
@@ -87,10 +87,10 @@ export default function LeadershipPage() {
             {others.map((profile) => (
               <article key={profile.name} className="group card-surface shadow-card transition-shadow hover:shadow-card-hover">
                 <div className="relative h-72 overflow-hidden">
-                  <Image width={1600} height={1200} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  <Image width={1600} height={1200} sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 767px) calc(100vw - 3rem), (max-width: 1279px) calc(50vw - 2.5rem), 284px"
                     src={profile.image}
                     alt={profile.name}
-                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${profile.name === "Govinda Prem Prabhu" ? "object-[7%_center]" : "object-[center_28%]"}`}
+                    className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${profile.name === "Govinda Prem Prabhu" ? "object-[7%_center] max-md:object-[7%_20%]" : "object-[center_28%]"}`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">

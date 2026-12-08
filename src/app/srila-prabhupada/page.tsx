@@ -110,7 +110,7 @@ export default function SrilaPrabhupadaPage() {
   return (
     <div className="bg-temple-bg">
       <section className="relative min-h-[92vh] overflow-hidden bg-dusk text-sand">
-        <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+        <Image width={1600} height={1200} sizes="100vw"
           src="/images/prabhupada/prabhupada-golden-gate-kirtan.jpg"
           alt="Srila Prabhupada leading public kirtan"
           className="absolute inset-0 h-full w-full object-cover object-center opacity-70"

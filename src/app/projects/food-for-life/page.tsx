@@ -60,7 +60,7 @@ export default function FoodForLifePage() {
               </ButtonLink>
             </div>
             <div>
-              <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw" src="/images/food-for-life/prasadam-students.jpg" alt="Food distribution" className="w-full aspect-card object-cover" />
+              <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw" src="/images/food-for-life/prasadam-students.jpg" alt="Food distribution" className="w-full aspect-card object-cover" />
             </div>
           </div>
         </div>

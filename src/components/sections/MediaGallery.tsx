@@ -263,7 +263,7 @@ export default function MediaGallery() {
               alt={image.alt}
               width={image.width}
               height={image.height}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
               className={`h-auto w-full transition-transform duration-500 ${image.src === archivalGroupPhoto ? "" : "group-hover:scale-[1.02]"}`}
               style={image.src === archivalGroupPhoto ? archivalGroupPhotoStyle : image.src === "/images/iskcon-nairobi-full-altar.webp" ? { filter: "brightness(1.1) contrast(1.04)" } : undefined}
             />
