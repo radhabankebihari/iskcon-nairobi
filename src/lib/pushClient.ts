@@ -5,6 +5,8 @@ import { needsPushSync, previousEndpointFor, wasRemovedAsExpired } from "@/lib/p
 
 const VAPID_PUBLIC_KEY = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? "";
 
+const SUBSCRIBE_TIMEOUT_MS = 20_000;
+
 export const PUSH_FEATURE_KEYS = [
   "iskcon-calendar-notifications",
   "iskcon-noticeboard-notifications",
@@ -88,10 +90,15 @@ async function subscribeToPush(
       return null;
     }
 
-    return await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
-    });
+    // Edge can leave this pending forever after several quick subscriptions,
+    // which would hold up every later change. The next page view tries again.
+    return await Promise.race([
+      registration.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+      }),
+      new Promise<null>((resolve) => setTimeout(resolve, SUBSCRIBE_TIMEOUT_MS, null)),
+    ]);
   } catch {
     return null;
   }
@@ -166,12 +173,11 @@ async function renewSubscription(registration: ServiceWorkerRegistration, old: P
  * Subscribe this device and save it on the server. Returns null when either
  * step fails, so callers never report notifications as on when they are not.
  *
- * An expired subscription is replaced. Pass `fresh` when the visitor has just
- * turned notifications on, so doing that always repairs a device.
+ * A subscription the server removed as expired is replaced. A working one is
+ * never replaced just to be safe: browsers limit how often a site may subscribe.
  */
 export function enablePushOnDevice(
-  registration: ServiceWorkerRegistration,
-  { fresh = false }: { fresh?: boolean } = {}
+  registration: ServiceWorkerRegistration
 ): Promise<PushSubscription | null> {
   return inTurn(async () => {
     const wanted = preferences();
@@ -179,7 +185,7 @@ export function enablePushOnDevice(
     if (!wanted.calendar && !wanted.noticeboard) return null;
 
     let subscription = await currentSubscription(registration);
-    if (!subscription || fresh || !usesCurrentServerKey(subscription)) {
+    if (!subscription || !usesCurrentServerKey(subscription)) {
       subscription = await renewSubscription(registration, subscription);
     }
     if (!subscription) return null;

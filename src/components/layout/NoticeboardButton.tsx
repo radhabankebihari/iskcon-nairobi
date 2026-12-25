@@ -164,7 +164,7 @@ export default function NoticeboardButton({ statusBarVisible = false }: Noticebo
         window.dispatchEvent(new Event("iskcon-noticeboard-notifications-changed"));
 
         const registration = await navigator.serviceWorker.ready;
-        if (!(await enablePushOnDevice(registration, { fresh: true }))) {
+        if (!(await enablePushOnDevice(registration))) {
           // The server did not save the subscription, so alerts are not really on.
           window.localStorage.removeItem(OPT_IN_KEY);
           setEnabled(false);

@@ -88,9 +88,19 @@ describe("enablePushOnDevice", () => {
     expect(made).toBe(1);
   });
 
-  it("makes a new subscription when the visitor turns a switch on", async () => {
-    await enablePushOnDevice(registration, { fresh: true });
-    expect([...rows]).toEqual([url("new-1")]);
+  it("gives up on a browser that never answers, so later changes still run", async () => {
+    vi.useFakeTimers();
+    try {
+      current = null;
+      const stuck = { pushManager: { getSubscription: async () => null, subscribe: () => new Promise(() => {}) } };
+      const first = enablePushOnDevice(stuck as unknown as ServiceWorkerRegistration);
+      const second = enablePushOnDevice(registration);
+      await vi.advanceTimersByTimeAsync(20_000);
+      expect(await first).toBeNull();
+      expect((await second)?.endpoint).toBe(url("new-1"));
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("does not subscribe again when notifications were turned off meanwhile", async () => {
