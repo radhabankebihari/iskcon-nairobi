@@ -38,7 +38,7 @@ export default defineConfig({
     },
     {
       name: "webkit",
-      testMatch: "**/screens.spec.ts",
+      testMatch: ["**/screens.spec.ts", "**/zoom-images.spec.ts"],
       use: { browserName: "webkit", viewport: { width: 1440, height: 900 } },
     },
     // Screenshot-only sizes, because much of the site's CSS targets these widths.

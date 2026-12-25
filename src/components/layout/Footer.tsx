@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Camera, Mail, MapPin, MessageCircle, Phone, Play } from "lucide-react";
+import CopyrightYear from "@/components/layout/CopyrightYear";
+import { nairobiDateKey } from "@/lib/calendarPushSchedule";
 import { templeInfo, templeScheduleGroups, navigation, socialLinks } from "@/data/site";
 import BrandLogo from "@/components/ui/BrandLogo";
 
@@ -142,7 +144,7 @@ export default function Footer() {
       <div className="content-width section-padding pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] min-[640px]:max-[1023px]:pb-[4.75rem]">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 min-[1024px]:max-[1439px]:pr-[60px]">
           <p className="text-center font-body text-white/70 text-xs sm:text-left">
-            © {new Date().getFullYear()} ISKCON Nairobi. All rights reserved.
+            © <CopyrightYear renderedYear={nairobiDateKey().slice(0, 4)} /> ISKCON Nairobi. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:justify-end">
             <Link href="/privacy" className="tap-target font-body text-white/70 text-xs hover:text-white transition-colors">Privacy Policy</Link>

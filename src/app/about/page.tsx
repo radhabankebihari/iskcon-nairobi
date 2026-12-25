@@ -313,7 +313,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <Image width={1600} height={1200} sizes="(max-width: 768px) 100vw, 50vw"
+            <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
               src="/images/hero-ratha-yatra-kenya.jpg"
               alt="ISKCON Nairobi public festival procession"
               className="aspect-[4/3] w-full object-cover shadow-card-hover"

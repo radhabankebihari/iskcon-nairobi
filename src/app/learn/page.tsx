@@ -206,7 +206,8 @@ export default function LearnPage() {
             {learningPaths.map((path) => (
               <article
                 key={path.title}
-                className="group card-surface p-6 transition-all hover:-translate-y-1 hover:border-gold/40 hover:shadow-card-hover"
+                id={path.title === "Sunday Afternoon Programme" ? "sunday-programme" : undefined}
+                className="group scroll-mt-24 card-surface p-6 transition-all hover:-translate-y-1 hover:border-gold/40 hover:shadow-card-hover"
               >
                 <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-gold/10 text-gold">
                   <path.icon size={19} />

@@ -1,11 +1,13 @@
 {
-  "version": "1.4.1",
-  "name": "Clearer Homepage Photos",
-  "publishedAt": "2026-12-01",
+  "version": "1.4.2",
+  "name": "Ready for 2027",
+  "publishedAt": "2026-12-25",
   "updateMode": "silent",
-  "summary": "The Gita slide shows its full photo, Krishna is no longer shaded on phones, and page headings stay readable at 400-500% browser zoom.",
+  "summary": "The footer year now updates itself on every page, Kartik share messages carry the right dates, photos stay sharp when the page is zoomed, and the homepage features the Sunday programme.",
   "highlights": [
-    "The Gita slide photo fills the whole hero, and the Deity slide is evenly lit on phones",
-    "Page headings no longer hide behind the logo at very high browser zoom"
+    "The copyright year changes at midnight in Nairobi on New Year's Eve",
+    "Sharing the Kartik page sends the dates from the temple calendar",
+    "Photos load at the right size for zoomed and large screens",
+    "A homepage slide invites visitors to the Sunday programme"
   ]
 }

@@ -231,7 +231,7 @@ export default function KartikPage() {
               </p>
             </div>
             <div className="mt-2 max-md:order-3 max-ht-sm:order-3">
-              <SharePageButton title="Kartik, the Month of Damodara" text="Daily lamp offerings at 7:30 AM and 7:30 PM, 26 Oct – 24 Nov" label="Share Kartik" />
+              <SharePageButton title="Kartik, the Month of Damodara" text={`Daily lamp offerings at ${KARTIK_LAMP_TIMES[0]} and ${KARTIK_LAMP_TIMES[1]}, ${range}`} label="Share Kartik" />
             </div>
 
             <div className="mt-2 flex flex-wrap gap-3 max-md:order-1 max-md:mt-6 max-md:pr-12 max-ht-sm:order-1 max-ht-sm:mt-5">

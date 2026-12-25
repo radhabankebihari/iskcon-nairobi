@@ -91,7 +91,7 @@ export default function ThikaFarmPage() {
                 key={photo.src}
                 className={`relative aspect-[4/3] w-[82vw] shrink-0 snap-start overflow-hidden sm:w-auto lg:aspect-auto ${photo.layout}`}
               >
-                <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 40vw" className="object-cover" />
+                <Image src={photo.src} alt={photo.alt} fill sizes={photo.layout.includes("col-span-8") ? "(max-width: 640px) 82vw, (max-width: 1023px) 50vw, 1080px" : "(max-width: 640px) 82vw, 50vw"} className="object-cover" />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pb-3 pt-10 font-body text-xs font-semibold text-white">
                   {photo.caption}
                 </span>
