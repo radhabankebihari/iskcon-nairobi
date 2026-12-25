@@ -41,6 +41,18 @@ export class OutdatedBackendError extends Error {
   }
 }
 
+/**
+ * JSON with every non-ASCII character written as a \uXXXX escape. The parsed
+ * value is identical, but the signed text is plain ASCII, so the website and
+ * Apps Script sign the same bytes whichever character set each one assumes.
+ */
+export function asciiJson(value: unknown) {
+  return JSON.stringify(value).replace(
+    /[\u0080-\uffff]/g,
+    (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`
+  );
+}
+
 export async function callAppsScript<T>(action: SheetAction, data: unknown): Promise<T> {
   const rawUrl = process.env.GOOGLE_APPS_SCRIPT_URL;
   const secret = process.env.GOOGLE_APPS_SCRIPT_SECRET;
@@ -58,7 +70,7 @@ export async function callAppsScript<T>(action: SheetAction, data: unknown): Pro
     throw new Error("The Sheets bridge URL is invalid.");
   }
 
-  const payload = JSON.stringify({
+  const payload = asciiJson({
     timestamp: Date.now(),
     nonce: randomBytes(16).toString("hex"),
     action,

@@ -32,6 +32,16 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.3 - Reminder Delivery
+
+**Prepared:** 26 December 2026
+
+**Update mode:** Silent. Server-side repairs; the cached shell is unchanged, so `CACHE_VERSION` stays at v18.
+
+- The reminder job trims its push keys before sending, matching its own key check. Every reminder since launch was claimed but reached no device.
+- Requests to the temple's Sheet are signed as plain ASCII, so run logs and forms with curly quotes, accents or emoji are accepted.
+- Failed sends now record their reason in the Sheet's Cron Runs tab.
+
 ## 1.4.2 - Ready for 2027
 
 **Prepared:** 25 December 2026

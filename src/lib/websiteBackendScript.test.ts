@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
+import { asciiJson } from "@/lib/appsScriptBridge";
 
 /**
  * Runs scripts/google-sheets/website-backend.gs against an in-memory sheet, so
@@ -60,7 +61,8 @@ function loadBackend() {
     },
     Utilities: {
       computeHmacSha256Signature: (value: string, key: string) =>
-        [...createHmac("sha256", key).update(value).digest()].map((byte) => (byte > 127 ? byte - 256 : byte)),
+        // Apps Script may read text as US-ASCII, which turns other characters into "?".
+        [...createHmac("sha256", key).update(value.replace(/[^\x00-\x7f]/g, "?")).digest()].map((byte) => (byte > 127 ? byte - 256 : byte)),
     },
     CacheService: {
       getScriptCache: () => ({
@@ -90,7 +92,7 @@ function loadBackend() {
   const perform = context.performAction as (action: string, data: unknown) => Record<string, unknown>;
   const subscriptionRows = () => (sheets.get("PushSubscriptions") ?? []).slice(1);
   const post = (action: string, data: unknown, options: { signWith?: string; nonce?: string } = {}) => {
-    const payload = JSON.stringify({ timestamp: Date.now(), nonce: options.nonce ?? randomBytes(16).toString("hex"), action, data });
+    const payload = asciiJson({ timestamp: Date.now(), nonce: options.nonce ?? randomBytes(16).toString("hex"), action, data });
     const signature = createHmac("sha256", options.signWith ?? SECRET).update(payload).digest("hex");
     const response = (context.doPost as (e: unknown) => { text: string })({ postData: { contents: JSON.stringify({ payload, signature }) } });
     return JSON.parse(response.text) as { success: boolean; version?: number; data?: Record<string, unknown> };
@@ -105,6 +107,14 @@ const RENEWED = "https://fcm.googleapis.com/fcm/send/device-one-renewed";
 const keys = { p256dh: "BKeyForTesting123", auth: "AuthKey123", userAgent: "test" };
 
 describe("website-backend.gs push storage", () => {
+  it("accepts signed requests that contain non-ASCII text", () => {
+    const run = {
+      nairobiDate: "2027-01-03", result: "sent", pushKeys: "OK (BFsVd_yI…, mailto:temple@example.com)",
+      devices: 3, due: "none", details: "Kṛṣṇa’s temple 🙏",
+    };
+    expect(loadBackend().post("cron.recordRun", run)).toMatchObject({ success: true, data: { recorded: true } });
+  });
+
   it("reports the version the website requires for push actions", () => {
     expect(loadBackend().version).toBeGreaterThanOrEqual(2);
   });
