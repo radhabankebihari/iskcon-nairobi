@@ -91,7 +91,7 @@ const programmes = [
     icon: CalendarDays,
     title: "Sunday Feast and Sunday School",
     text:
-      "Every Sunday, 12:00 to 2:00 P.M.: kirtan, a spiritual talk, and a feast for all, with Sunday School for children aged 3 to 18.",
+      "Every Sunday: kirtan from 10:00 A.M. until noon, then a spiritual talk and a feast for all until 2:00 P.M. Sunday School for children aged 3 to 18 runs from noon to 2:00 P.M.",
     href: "/learn",
   },
   {

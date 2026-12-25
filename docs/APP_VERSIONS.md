@@ -32,6 +32,15 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.4 - Sunday Programme Times
+
+**Prepared:** 26 December 2026
+
+**Update mode:** Silent. Copy corrections; `CACHE_VERSION` stays at v18.
+
+- Corrected the Sunday programme on the homepage slide, Learn, and About: kirtan from 10:00 AM until noon, then the talk and feast until 2:00 PM.
+- Renamed "Sunday Afternoon Programme" to "Sunday Programme". Sunday School stays at noon to 2:00 PM.
+
 ## 1.4.3 - Reminder Delivery
 
 **Prepared:** 26 December 2026

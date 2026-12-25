@@ -44,10 +44,10 @@ const learningPaths = [
   {
     icon: CalendarDays,
     eyebrow: "Every Sunday",
-    title: "Sunday Afternoon Programme",
-    timing: "Sundays, 12:00 to 2:00 P.M.",
+    title: "Sunday Programme",
+    timing: "Sundays, 10:00 A.M. to 2:00 P.M.",
     description:
-      "Join us every Sunday afternoon for kirtan, a spiritual talk, and a delicious feast, open to the whole community.",
+      "Kirtan begins at 10:00 A.M., after the regular morning programme, and continues until noon. The spiritual talk and a delicious feast follow from noon to 2:00 P.M. Open to the whole community.",
   },
   {
     icon: Baby,
@@ -206,7 +206,7 @@ export default function LearnPage() {
             {learningPaths.map((path) => (
               <article
                 key={path.title}
-                id={path.title === "Sunday Afternoon Programme" ? "sunday-programme" : undefined}
+                id={path.title === "Sunday Programme" ? "sunday-programme" : undefined}
                 className="group scroll-mt-24 card-surface p-6 transition-all hover:-translate-y-1 hover:border-gold/40 hover:shadow-card-hover"
               >
                 <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-gold/10 text-gold">
