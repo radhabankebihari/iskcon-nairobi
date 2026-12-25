@@ -181,7 +181,7 @@ export default function HKTCNairobiPage() {
 
             <div className="grid gap-4">
               <div className="overflow-hidden card-surface shadow-card">
-                <Image width={960} height={640} sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw"
+                <Image width={960} height={640} sizes="(max-width: 1023px) 100vw, 50vw"
                   src="/images/hktc/govinda-prem-community-gathering.webp"
                   alt="Govinda Prem Prabhu with devotees at a gathering"
                   className="h-full w-full object-cover brightness-[1.03] contrast-[1.03]"
@@ -304,7 +304,7 @@ export default function HKTCNairobiPage() {
 
             <div className="space-y-5">
               <aside className="overflow-hidden card-surface shadow-card">
-                <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw"
+                <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
                   src="/images/hktc/hktc-nairobi-prabhupada-book-study.jpg"
                   alt="HKTC Nairobi students studying Srila Prabhupada's books"
                   className="aspect-[16/10] w-full object-cover"
@@ -320,7 +320,7 @@ export default function HKTCNairobiPage() {
               </aside>
 
               <aside className="border border-gold/25 bg-temple-brown p-6 text-sand shadow-card">
-                <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw"
+                <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
                   src="/images/hktc/hktc-nairobi-graduation-certificates.jpg"
                   alt="HKTC Nairobi students after graduation with certificates"
                   className="mb-6 aspect-[16/9] w-full object-cover"

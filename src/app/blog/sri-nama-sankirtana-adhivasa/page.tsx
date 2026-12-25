@@ -138,7 +138,7 @@ export default function AdhivasaBlogPage() {
                 className="group mt-5 block overflow-hidden card-surface shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-card-hover"
               >
                 <div className="relative h-32 overflow-hidden">
-                  <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 50vw"
+                  <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 50vw"
                     src={jharikhandaImage}
                     alt=""
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
