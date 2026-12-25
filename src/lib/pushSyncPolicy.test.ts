@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { needsPushSync, previousEndpointFor, PUSH_RESYNC_INTERVAL_MS } from "./pushSyncPolicy";
+import { needsPushSync, previousEndpointFor, PUSH_RESYNC_INTERVAL_MS, wasRemovedAsExpired } from "./pushSyncPolicy";
 
 const now = Date.parse("2026-11-07T12:00:00.000Z");
 const current = { endpoint: "https://fcm.googleapis.com/fcm/send/a", calendar: true, noticeboard: false };
@@ -22,7 +22,7 @@ describe("needsPushSync", () => {
     expect(needsPushSync(synced, { ...current, noticeboard: true }, now)).toBe(true);
   });
 
-  it("syncs once a week as a heartbeat, and after the clock moves back", () => {
+  it("syncs once a day as a heartbeat, and after the clock moves back", () => {
     expect(needsPushSync({ ...synced, syncedAt: now - PUSH_RESYNC_INTERVAL_MS }, current, now)).toBe(true);
     expect(needsPushSync({ ...synced, syncedAt: now + 60_000 }, current, now)).toBe(true);
   });
@@ -36,6 +36,15 @@ describe("needsPushSync", () => {
 
   it("still saves when one option stays on", () => {
     expect(needsPushSync(synced, { ...current, calendar: false, noticeboard: true }, now)).toBe(true);
+  });
+});
+
+describe("wasRemovedAsExpired", () => {
+  it("is true only when the server lost a subscription this device had saved", () => {
+    expect(wasRemovedAsExpired(synced, current.endpoint, true)).toBe(true);
+    expect(wasRemovedAsExpired(synced, current.endpoint, false)).toBe(false);
+    expect(wasRemovedAsExpired(null, current.endpoint, true)).toBe(false);
+    expect(wasRemovedAsExpired(synced, "https://fcm.googleapis.com/fcm/send/b", true)).toBe(false);
   });
 });
 

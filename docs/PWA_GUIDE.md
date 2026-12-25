@@ -49,7 +49,9 @@ Calendar reminders are sent by the Vercel cron `/api/cron/calendar-reminders` at
 
 **Renewal.** When the browser renews a subscription, the worker's `pushsubscriptionchange` handler registers the new endpoint with the device ID, the endpoint it replaces, and the saved reminder choices. If the browser renews without telling the worker (common in Chrome), the next page view notices the changed endpoint and does the same. Either way reminders stay on and no second row is created.
 
-**Sync throttling.** The page only calls `/api/subscribe` when the endpoint or choices changed, or once a week (`needsPushSync` in `src/lib/pushSyncPolicy.ts`). Calls from several components on one page run one after another, so a page view costs no request at all once a device is synced.
+**Expired subscriptions.** The push service can expire a subscription while the browser keeps returning it. The reminder job then gets HTTP 404 or 410 and removes the row. On that device's next daily sync `/api/subscribe` answers `created: true` for an endpoint the device had already saved, so the page replaces the subscription. The reminder that found it expired is missed. Turning either switch on always makes a new subscription.
+
+**Sync throttling.** The page only calls `/api/subscribe` when the endpoint or choices changed, or once a day (`needsPushSync` in `src/lib/pushSyncPolicy.ts`). Calls from several components on one page run one after another, so a page view costs no request at all once a device is synced.
 
 **Sending.** For each reminder, the cron:
 1. Skips the event if `PushDeliveryLog` says it reached every device.

@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
       ? payload.previousEndpoint
       : undefined;
 
-    await upsertPushSubscription({
+    const created = await upsertPushSubscription({
       endpoint,
       p256dh,
       auth,
@@ -104,7 +104,8 @@ export async function POST(request: NextRequest) {
       noticeboardEnabled,
     });
 
-    return NextResponse.json({ ok: true });
+    // `created` lets a device notice that its saved subscription was removed as expired.
+    return NextResponse.json({ ok: true, created });
   } catch (error) {
     const publicError = publicApiErrorResponse(error);
     if (publicError) return publicError;

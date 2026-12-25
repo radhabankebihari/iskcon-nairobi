@@ -4,8 +4,8 @@
  * Several parts of the page ask for a sync on every load (the reminder manager,
  * the reminder button, the noticeboard button). Without this rule each page view
  * would write to the subscription store, and a quick browse would hit the API's
- * rate limit. A sync is only needed when something changed, or once a week as a
- * heartbeat so a lost row is restored.
+ * rate limit. A sync is only needed when something changed, or once a day as a
+ * heartbeat, which restores a lost row and notices an expired subscription.
  */
 export type PushSyncState = {
   endpoint: string;
@@ -15,7 +15,7 @@ export type PushSyncState = {
   syncedAt: number;
 };
 
-export const PUSH_RESYNC_INTERVAL_MS = 7 * 24 * 60 * 60 * 1000;
+export const PUSH_RESYNC_INTERVAL_MS = 24 * 60 * 60 * 1000;
 
 export function needsPushSync(
   last: PushSyncState | null,
@@ -30,6 +30,15 @@ export function needsPushSync(
   if (last.calendar !== current.calendar || last.noticeboard !== current.noticeboard) return true;
   // A clock moved backwards also counts as stale.
   return now - last.syncedAt >= PUSH_RESYNC_INTERVAL_MS || now < last.syncedAt;
+}
+
+/**
+ * True when the server had no row for a subscription this device already saved.
+ * The reminder job removes a row when the push service reports it expired, while
+ * the browser can keep returning the dead subscription, so it must be replaced.
+ */
+export function wasRemovedAsExpired(last: PushSyncState | null, endpoint: string, created: boolean) {
+  return created && last?.endpoint === endpoint;
 }
 
 /** The endpoint the server should replace, when the browser renewed the subscription. */
