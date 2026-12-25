@@ -74,7 +74,7 @@ export default function ProjectsSection() {
                           src={project.image}
                           alt={project.title}
                           fill
-                          sizes="(max-width: 639px) calc(100vw - 5rem), (max-width: 1023px) calc(100vw - 6rem), 520px"
+                          sizes="(max-width: 1023px) 100vw, 740px"
                           className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                         />
                         <span className="absolute inset-0 bg-gradient-to-t from-dusk/35 via-transparent to-transparent" />

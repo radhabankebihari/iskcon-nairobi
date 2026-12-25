@@ -41,7 +41,7 @@ export default function BlogPage() {
               href={featured.href}
               className="group relative min-h-[24rem] overflow-hidden border border-gold/25 bg-dusk shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-card-hover sm:min-h-[30rem]"
             >
-              <Image width={1600} height={1200} sizes="(max-width: 1023px) calc(100vw - 3rem), 700px"
+              <Image width={1600} height={1200} sizes="(max-width: 1023px) 100vw, 700px"
                 src={featured.image}
                 alt=""
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
