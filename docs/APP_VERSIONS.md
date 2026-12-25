@@ -41,6 +41,7 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 - The footer year follows the Nairobi date in the visitor's browser, so pages built in an earlier year stay correct.
 - Kartik share text takes its dates and lamp times from the temple calendar.
 - Corrected image size hints so photos stay sharp on zoomed and large layouts.
+- Added a homepage slide for the Sunday programme, following the Gita Jayanti slide's retirement.
 
 ## 1.3.6 - Temple Voice Refinement
 
