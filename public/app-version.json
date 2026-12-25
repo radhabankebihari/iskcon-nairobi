@@ -1,11 +1,11 @@
 {
-  "version": "1.4.4",
-  "name": "Sunday Programme Times",
+  "version": "1.4.5",
+  "name": "Self-Repairing Reminders",
   "publishedAt": "2026-12-26",
   "updateMode": "silent",
-  "summary": "The Sunday programme now shows its full hours, from 10:00 AM to 2:00 PM.",
+  "summary": "A device whose notification sign-up has expired is signed up again on its next visit.",
   "highlights": [
-    "Kirtan from 10:00 AM until noon",
-    "The talk and feast follow from noon to 2:00 PM"
+    "Expired notification sign-ups renew themselves",
+    "Turning notifications on and off is more dependable"
   ]
 }
