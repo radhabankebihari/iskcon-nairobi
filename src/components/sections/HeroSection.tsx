@@ -100,11 +100,15 @@ const baseHeroImages: HeroImage[] = [
   },
   {
     // Follows Gita Jayanti and stays all year: the easiest way in for newcomers.
-    src: "/images/festivals/kirtan-safari-gathering-original.jpg",
-    alt: "Devotees singing and raising their hands in kirtan at ISKCON Nairobi",
-    position: "center center",
-    mobilePosition: "53% center",
-    subject: "0.50 0.39 0.57 0.50",
+    src: "/images/hero-sunday-kirtan-desktop.webp",
+    mobileSrc: "/images/hero-sunday-kirtan-mobile.webp",
+    alt: "Devotees raising their hands in kirtan before the altar",
+    // Top-aligned to keep the altar whole; right of centre so tablets leave out
+    // the singer on the far left instead of cutting through their face.
+    position: "60% top",
+    mobilePosition: "center top",
+    subject: "0.625 0.10 0.715 0.265",
+    mobileSubject: "0.525 0.10 0.81 0.26",
     eyebrow: "Every Sunday · 12:00 to 2:00 PM",
     tagline: "Kirtan, a talk and a feast.",
     description:
