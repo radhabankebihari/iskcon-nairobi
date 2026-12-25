@@ -32,6 +32,16 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.2 - Ready for 2027
+
+**Prepared:** 25 December 2026
+
+**Update mode:** Silent. Small fixes; the cached shell is unchanged, so `CACHE_VERSION` stays at v18.
+
+- The footer year follows the Nairobi date in the visitor's browser, so pages built in an earlier year stay correct.
+- Kartik share text takes its dates and lamp times from the temple calendar.
+- Corrected image size hints so photos stay sharp on zoomed and large layouts.
+
 ## 1.3.6 - Temple Voice Refinement
 
 **Released:** 10 November 2026
