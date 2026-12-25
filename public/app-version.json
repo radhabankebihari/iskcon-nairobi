@@ -1,13 +1,11 @@
 {
-  "version": "1.4.2",
-  "name": "Ready for 2027",
-  "publishedAt": "2026-12-25",
+  "version": "1.4.3",
+  "name": "Reminder Delivery",
+  "publishedAt": "2026-12-26",
   "updateMode": "silent",
-  "summary": "The footer year now updates itself on every page, Kartik share messages carry the right dates, photos stay sharp when the page is zoomed, and the homepage features the Sunday programme.",
+  "summary": "Repairs the automatic Ekadashi and festival reminders, and lets forms accept every kind of text.",
   "highlights": [
-    "The copyright year changes at midnight in Nairobi on New Year's Eve",
-    "Sharing the Kartik page sends the dates from the temple calendar",
-    "Photos load at the right size for zoomed and large screens",
-    "A homepage slide invites visitors to the Sunday programme"
+    "Ekadashi and festival reminders are sent again",
+    "Forms accept curly quotes, accents and emoji"
   ]
 }

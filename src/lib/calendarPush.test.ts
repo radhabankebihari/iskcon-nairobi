@@ -42,6 +42,7 @@ vi.mock("@/lib/calendarPushDelivery", () => ({
 }));
 
 const { sendCalendarPush } = await import("./calendarPush");
+const { default: webpush } = await import("web-push");
 
 const event: CalendarNotificationEvent = {
   id: "2027-01-03-saphala-ekadashi",
@@ -131,5 +132,19 @@ describe("sendCalendarPush", () => {
     const result = await sendCalendarPush(event);
     expect(result.attempted).toBe(0);
     expect(store.sent).toHaveLength(0);
+  });
+
+  it("trims stray spaces around the push keys, as the key check does", async () => {
+    process.env.VAPID_PUBLIC_KEY = "public\n";
+    process.env.VAPID_PRIVATE_KEY = " private ";
+    process.env.VAPID_SUBJECT = "mailto:test@example.com ";
+    await sendCalendarPush(event);
+    expect(webpush.setVapidDetails).toHaveBeenLastCalledWith("mailto:test@example.com", "public", "private");
+  });
+
+  it("says why sends failed", async () => {
+    store.rows = [row(1, "https://fcm.googleapis.com/fcm/send/a", A)];
+    store.failOnce.add("https://fcm.googleapis.com/fcm/send/a");
+    expect((await sendCalendarPush(event)).error).toBe("HTTP 503 x1");
   });
 });

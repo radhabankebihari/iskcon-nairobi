@@ -25,7 +25,9 @@ async function callBridge(action, data) {
       !/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url.pathname) || url.search) {
     throw new Error("Invalid Apps Script URL.");
   }
-  const payload = JSON.stringify({ timestamp: Date.now(), nonce: randomBytes(16).toString("hex"), action, data });
+  // ASCII only, so both sides sign the same bytes (see asciiJson in the bridge).
+  const payload = JSON.stringify({ timestamp: Date.now(), nonce: randomBytes(16).toString("hex"), action, data })
+    .replace(/[\u0080-\uffff]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, "0")}`);
   const signature = createHmac("sha256", secret).update(payload).digest("hex");
   const response = await fetch(url, {
     method: "POST", headers: { "Content-Type": "application/json" },
