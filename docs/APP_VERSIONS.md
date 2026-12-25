@@ -32,6 +32,16 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.5 - Self-Repairing Reminders
+
+**Prepared:** 26 December 2026
+
+**Update mode:** Silent. Page and API changes; the service worker is unchanged, so `CACHE_VERSION` stays at v18.
+
+- A device whose saved subscription was removed as expired makes a new one on its next daily sync. The reminder that found it expired is still missed.
+- Changes to a device's subscription run one after another, with a time limit when the browser does not answer.
+- Subscribed devices now sync once a day instead of once a week.
+
 ## 1.4.4 - Sunday Programme Times
 
 **Prepared:** 26 December 2026
