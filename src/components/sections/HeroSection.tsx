@@ -109,10 +109,10 @@ const baseHeroImages: HeroImage[] = [
     mobilePosition: "center top",
     subject: "0.625 0.10 0.715 0.265",
     mobileSubject: "0.525 0.10 0.81 0.26",
-    eyebrow: "Every Sunday · 12:00 to 2:00 PM",
+    eyebrow: "Every Sunday · 10:00 AM to 2:00 PM",
     tagline: "Kirtan, a talk and a feast.",
     description:
-      "Open to everyone, with Sunday School for children aged 3 to 18 at the same time.",
+      "Kirtan until noon, then the talk and feast. Sunday School for ages 3 to 18 is from noon to 2:00 PM.",
     ctas: [
       { href: "/visit", label: "Plan your visit", variant: "primary" },
       { href: "/learn#sunday-programme", label: "About Sundays", variant: "ghost" },
