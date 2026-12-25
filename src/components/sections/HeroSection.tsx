@@ -99,6 +99,23 @@ const baseHeroImages: HeroImage[] = [
     showUntil: "2026-12-20T23:59:59+03:00",
   },
   {
+    // Follows Gita Jayanti and stays all year: the easiest way in for newcomers.
+    src: "/images/festivals/kirtan-safari-gathering-original.jpg",
+    alt: "Devotees singing and raising their hands in kirtan at ISKCON Nairobi",
+    position: "center center",
+    mobilePosition: "53% center",
+    subject: "0.50 0.39 0.57 0.50",
+    eyebrow: "Every Sunday · 12:00 to 2:00 PM",
+    tagline: "Kirtan, a talk and a feast.",
+    description:
+      "Open to everyone, with Sunday School for children aged 3 to 18 at the same time.",
+    ctas: [
+      { href: "/visit", label: "Plan your visit", variant: "primary" },
+      { href: "/learn#sunday-programme", label: "About Sundays", variant: "ghost" },
+    ],
+    showFrom: "2026-12-21T00:00:00+03:00",
+  },
+  {
     src: "/images/hero-ratha-yatra-nairobi-gathering-optimized.webp",
     alt: "Devotees gather for Ratha Yatra in central Nairobi, with the city skyline behind them",
     position: "center 48%",
