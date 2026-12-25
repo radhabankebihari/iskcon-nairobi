@@ -1,11 +1,11 @@
 {
-  "version": "1.4.3",
-  "name": "Reminder Delivery",
+  "version": "1.4.4",
+  "name": "Sunday Programme Times",
   "publishedAt": "2026-12-26",
   "updateMode": "silent",
-  "summary": "Repairs the automatic Ekadashi and festival reminders, and lets forms accept every kind of text.",
+  "summary": "The Sunday programme now shows its full hours, from 10:00 AM to 2:00 PM.",
   "highlights": [
-    "Ekadashi and festival reminders are sent again",
-    "Forms accept curly quotes, accents and emoji"
+    "Kirtan from 10:00 AM until noon",
+    "The talk and feast follow from noon to 2:00 PM"
   ]
 }
