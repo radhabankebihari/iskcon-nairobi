@@ -32,6 +32,15 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.6 - Clearer Reading on Phones
+
+**Prepared:** 26 December 2026
+
+**Update mode:** Silent. `CACHE_VERSION` stays at v18.
+
+- On screens up to 1024px wide the WhatsApp button hides while scrolling down, returns on scrolling up, and stays off the first screen when it would cover text or a control. The footer keeps its WhatsApp link.
+- Rule R9 in the screen guard now measures the letters, not the empty space in a text box.
+
 ## 1.4.5 - Self-Repairing Reminders
 
 **Prepared:** 26 December 2026
