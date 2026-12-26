@@ -32,6 +32,15 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.7 - Sharper Training Centre Photos
+
+**Prepared:** 26 December 2026
+
+**Update mode:** Silent. `CACHE_VERSION` stays at v18.
+
+- The HKTC Nairobi gallery asks for photos wide enough for its square crops.
+- `PageHero` accepts `imageSizes`; the HKTC Nairobi hero uses it, because a tall phone hero crops a wide photo.
+
 ## 1.4.6 - Clearer Reading on Phones
 
 **Prepared:** 26 December 2026

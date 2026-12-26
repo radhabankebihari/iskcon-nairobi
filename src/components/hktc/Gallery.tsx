@@ -19,6 +19,10 @@ const images: GalleryImage[] = [
   { src: "/images/hktc/hktc-nairobi-student-class.jpg", alt: "HKTC Nairobi student class in session" },
 ];
 
+// The thumbnails are square crops of 16:9 photos, so each photo is drawn 1.78 times
+// as wide as its square. Sizes describe that full width, or the crop looks soft.
+const THUMBNAIL_SIZES = "(max-width: 639px) 84vw, (max-width: 1279px) 56vw, 704px";
+
 export default function Gallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -38,7 +42,7 @@ export default function Gallery() {
             onClick={() => setActiveIndex(index)}
             className="group relative aspect-square overflow-hidden border border-temple-sand bg-temple-cream"
           >
-            <Image width={1600} height={1200} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            <Image width={1600} height={1200} sizes={THUMBNAIL_SIZES}
               src={image.src}
               alt={image.alt}
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"

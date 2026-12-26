@@ -138,6 +138,7 @@ export default function HKTCNairobiPage() {
         subtitle="Hare Krishna Training Centre"
         description="A Prabhupada-centered home for university students: study, sadhana, prasadam, service, and mentorship in the heart of Nairobi."
         image="/images/hktc/hktc-nairobi-hero-class.jpg"
+        imageSizes="(max-width: 639px) 200vw, (max-width: 1023px) 120vw, 100vw"
         height="md"
         className="sm:min-h-[500px]"
         contentClassName="sm:!pb-10"
