@@ -1,11 +1,11 @@
 {
-  "version": "1.4.5",
-  "name": "Self-Repairing Reminders",
+  "version": "1.4.6",
+  "name": "Clearer Reading on Phones",
   "publishedAt": "2026-12-26",
   "updateMode": "silent",
-  "summary": "A device whose notification sign-up has expired is signed up again on its next visit.",
+  "summary": "On phones and tablets the WhatsApp button moves out of the way while you read.",
   "highlights": [
-    "Expired notification sign-ups renew themselves",
-    "Turning notifications on and off is more dependable"
+    "The WhatsApp button hides as you scroll down",
+    "It returns when you scroll up"
   ]
 }

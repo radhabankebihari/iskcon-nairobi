@@ -1,18 +1,91 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { socialLinks } from "@/data/site";
 
 const whatsappLink = socialLinks.find((link) => link.name === "WhatsApp");
 
+// Phones and tablets have no empty margin for the button to sit in.
+const SMALL_SCREEN = "(max-width: 1024px)";
+const APPEAR_AFTER_MS = 1200;
+const TOP_PX = 8;
+const SCROLL_STEP_PX = 24;
+
+/** Whether the button's place on screen holds text or a control. */
+function coversContent(button: HTMLElement) {
+  // The resting place, without the slide-in offset of the hidden state.
+  const right = window.innerWidth - parseFloat(getComputedStyle(button).right);
+  const bottom = window.innerHeight - parseFloat(getComputedStyle(button).bottom);
+  const left = right - button.offsetWidth;
+  const top = bottom - button.offsetHeight;
+
+  const meets = (box: DOMRect) => box.right > left && box.left < right && box.bottom > top && box.top < bottom;
+
+  return [...document.body.querySelectorAll("*")].some((element) => {
+    if (button.contains(element) || element.contains(button) || !meets(element.getBoundingClientRect())) return false;
+    // The letters themselves: a paragraph's box also spans the empty space beside them.
+    const meetsText = [...element.childNodes].some((node) => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent?.trim()) return false;
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      return [...range.getClientRects()].some(meets);
+    });
+    if (!meetsText && !element.matches("a, button, input, select, textarea")) return false;
+    return element.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) ?? true;
+  });
+}
+
+/**
+ * On small screens the button makes way for reading: it hides while the visitor
+ * scrolls down, returns when they scroll up, and stays away from the first
+ * screen when it would cover something. The footer has the same WhatsApp link.
+ */
 export default function WhatsAppWidget() {
+  const pathname = usePathname();
+  const buttonRef = useRef<HTMLAnchorElement>(null);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, []);
+    const small = window.matchMedia(SMALL_SCREEN);
+    let ready = false;
+    let turnedAt = window.scrollY;
+
+    const showAtRest = () => {
+      const button = buttonRef.current;
+      if (!ready || !button) return;
+      if (!small.matches) setVisible(true);
+      else if (window.scrollY <= TOP_PX) setVisible(!coversContent(button));
+    };
+
+    const onScroll = () => {
+      if (!ready || !small.matches) return;
+      // Leave out the bounce past either end of the page on iPhones.
+      const end = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, end));
+      if (y <= TOP_PX) {
+        turnedAt = y;
+        showAtRest();
+      } else if (Math.abs(y - turnedAt) >= SCROLL_STEP_PX) {
+        setVisible(y < turnedAt);
+        turnedAt = y;
+      }
+    };
+
+    const timer = window.setTimeout(() => {
+      ready = true;
+      turnedAt = window.scrollY;
+      showAtRest();
+    }, APPEAR_AFTER_MS);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", showAtRest);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", showAtRest);
+    };
+  }, [pathname]);
 
   if (!whatsappLink) {
     return null;
@@ -20,13 +93,14 @@ export default function WhatsAppWidget() {
 
   return (
     <a
+      ref={buttonRef}
       href={whatsappLink.href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with ISKCON Nairobi on WhatsApp"
       className={cn(
         "group fixed bottom-5 right-5 z-[60] flex items-center gap-3 rounded-full border border-gold/25 bg-dusk py-1.5 pl-1.5 pr-1.5 shadow-card transition-all duration-500 hover:border-gold/50 hover:shadow-card-hover max-[900px]:bottom-3 max-[900px]:right-3 max-sm:border-0 max-sm:bg-transparent max-sm:p-0",
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
+        visible ? "translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-6 opacity-0"
       )}
     >
       <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white transition-transform duration-300 group-hover:scale-105 max-[900px]:h-10 max-[900px]:w-10">

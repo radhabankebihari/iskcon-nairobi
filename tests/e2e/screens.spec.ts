@@ -151,7 +151,15 @@ function measure(touch: boolean) {
     if (r.top < (headerBox?.bottom ?? 0) || r.width > vw * 0.8) continue; // header bars and full-screen layers
     for (const other of all) {
       if (el.contains(other) || other.contains(el) || !(ownsText(other) || other.matches("a, button")) || !shown(other)) continue;
-      if (overlap(other.getBoundingClientRect(), r) > 4) add("R9-floating-overlap", `${label(el)} over ${label(other)}`);
+      // A control counts whole. Text counts where its letters are, not the empty space beside them.
+      const boxes = other.matches("a, button")
+        ? [other.getBoundingClientRect()]
+        : [...other.childNodes].filter((n) => n.nodeType === 3 && n.textContent!.trim()).flatMap((n) => {
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            return [...range.getClientRects()];
+          });
+      if (boxes.some((box) => overlap(box, r) > 4)) add("R9-floating-overlap", `${label(el)} over ${label(other)}`);
     }
   }
 
