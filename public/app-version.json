@@ -1,11 +1,11 @@
 {
-  "version": "1.4.6",
-  "name": "Clearer Reading on Phones",
+  "version": "1.4.7",
+  "name": "Sharper Training Centre Photos",
   "publishedAt": "2026-12-26",
   "updateMode": "silent",
-  "summary": "On phones and tablets the WhatsApp button moves out of the way while you read.",
+  "summary": "Photos on the Hare Krishna Training Centre page are sharper.",
   "highlights": [
-    "The WhatsApp button hides as you scroll down",
-    "It returns when you scroll up"
+    "Sharper gallery photos on laptops",
+    "A sharper main photo on phones"
   ]
 }

@@ -13,6 +13,8 @@ interface PageHeroProps {
   imageAlt?: string;
   /** Optional crop position for photo heroes at different viewport sizes. */
   imageClassName?: string;
+  /** How wide the photo is drawn. Needed when a tall phone hero crops a wide photo. */
+  imageSizes?: string;
   /** Override the standard image shade when a particular photo needs more light. */
   imageOverlayClassName?: string;
   /**
@@ -44,6 +46,7 @@ export default function PageHero({
   image,
   imageAlt = "",
   imageClassName = "",
+  imageSizes = "100vw",
   imageOverlayClassName = "bg-gradient-to-b from-black/50 via-black/40 to-black/70",
   imageSubject,
   variant = "photo",
@@ -74,7 +77,7 @@ export default function PageHero({
     >
       {!compact && image && (
         <>
-          <Image src={image} alt={imageAlt} fill sizes="100vw" loading="eager" fetchPriority="high" className={`object-cover ${imageClassName}`} data-subject={imageSubject} />
+          <Image src={image} alt={imageAlt} fill sizes={imageSizes} loading="eager" fetchPriority="high" className={`object-cover ${imageClassName}`} data-subject={imageSubject} />
           <div className={`absolute inset-0 ${imageOverlayClassName}`} />
           {align === "left" && <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent" />}
         </>
