@@ -1,4 +1,4 @@
-import { templeHours, templeSchedule } from "@/data/site";
+import { midnightProgrammes, templeHours, templeSchedule } from "@/data/site";
 
 export type TempleStatus = {
   isOpen: boolean;
@@ -65,8 +65,15 @@ function getCurrentWindow(minutes: number) {
   return windows.find((window) => comparableMinutes >= window.start && comparableMinutes < window.end) ?? windows[0];
 }
 
-function getNextProgramme(minutes: number) {
-  const nextToday = programmes.find((programme) => programme.minute > minutes);
+function getMidnightProgramme(date: Date) {
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: NAIROBI_TIMEZONE }).format(date);
+  return midnightProgrammes.find((programme) => programme.date === today);
+}
+
+function getNextProgramme(minutes: number, special?: { minute: number; label: string }) {
+  // Listed first, so it wins over a daily programme at the same time.
+  const today = special ? [special, ...programmes].sort((a, b) => a.minute - b.minute) : programmes;
+  const nextToday = today.find((programme) => programme.minute > minutes);
   const next = nextToday ?? programmes[0];
 
   return `${next.label} at ${formatTime(next.minute)}`;
@@ -76,7 +83,18 @@ export function getTempleStatus(date: Date): TempleStatus {
   const minutes = getNairobiMinutes(date);
   const window = getCurrentWindow(minutes);
   const boundary = window.end % 1440;
-  const nextProgramme = getNextProgramme(minutes);
+  const late = getMidnightProgramme(date);
+  const nextProgramme = getNextProgramme(minutes, late && { minute: toMinutes(late.starts), label: late.event });
+
+  if (late && minutes >= eveningOpens) {
+    return {
+      isOpen: true,
+      windowLabel: `${templeHours.evening.opens} - 24:00`,
+      primaryText: "Temple Open",
+      detailText: "Until midnight",
+      nextProgramme,
+    };
+  }
 
   if (window.isOpen) {
     return {

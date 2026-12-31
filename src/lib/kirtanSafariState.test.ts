@@ -74,6 +74,15 @@ describe("Kirtan Safari lifecycle in Nairobi time", () => {
     expect(festivalNotice).toBeUndefined();
   });
 
+  it("swaps the New Year's Eve notice for the greeting at midnight", () => {
+    const ids = (time: string) => getSiteNotices(at(time), Date.parse(time)).map((notice) => notice.id);
+    expect(ids("2026-12-31T23:59:59+03:00")).toContain("new-years-eve-kirtan-2026");
+    expect(ids("2026-12-31T23:59:59+03:00")).not.toContain("new-year-2027");
+    expect(ids("2027-01-01T00:00:00+03:00")).toContain("new-year-2027");
+    expect(ids("2027-01-01T00:00:00+03:00")).not.toContain("new-years-eve-kirtan-2026");
+    expect(ids("2027-01-08T00:00:00+03:00")).not.toContain("new-year-2027");
+  });
+
   it("keeps the approved festival broadcast list to one notification per day", () => {
     expect(kirtanSafariNotifications).toHaveLength(4);
     expect(new Set(kirtanSafariNotifications.map((notice) => notice.id)).size).toBe(4);
