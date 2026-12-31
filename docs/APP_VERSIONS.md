@@ -32,6 +32,15 @@ announce. Full decision rules are maintained in `PROJECT_GUIDELINES.md`.
 6. Deploy and verify that an installation on the previous version shows the release panel.
 7. Test **Later** and **Update now**. Later must leave the waiting worker inactive; Update now must activate and reload once.
 
+## 1.4.8 - New Year Notices
+
+**Prepared:** 31 December 2026
+
+**Update mode:** Silent. `CACHE_VERSION` stays at v18.
+
+- Noticeboard: New Year's Eve kirtan until midnight, then a New Year greeting until 7 January. Notices can now have a `startsAt`.
+- The temple status shows open until midnight on 31 December (`midnightProgrammes`).
+
 ## 1.4.7 - Sharper Training Centre Photos
 
 **Prepared:** 26 December 2026

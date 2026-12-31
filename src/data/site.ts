@@ -9,6 +9,12 @@ export const templeHours = {
   evening: { opens: "16:20", closes: "20:30" },
 };
 
+// Evenings when the temple stays open until midnight for a special programme.
+// The status bar follows these; past dates can be removed.
+export const midnightProgrammes = [
+  { date: "2026-12-31", starts: "19:30", event: "New Year's Eve Kirtan" },
+];
+
 function formatHour(time: string) {
   const [hour, minute] = time.split(":").map(Number);
   return `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour >= 12 ? "P.M." : "A.M."}`;

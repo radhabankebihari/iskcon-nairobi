@@ -8,10 +8,32 @@ export type SiteNotice = {
   tag: string;
   href: string;
   priority?: "high" | "normal";
+  startsAt?: string;
   expiresAt?: string;
 };
 
 export const siteNotices: SiteNotice[] = [
+  {
+    id: "new-years-eve-kirtan-2026",
+    title: "New Year's Eve kirtan tonight",
+    body: "Welcome 2027 with the holy names. Join us at the temple tonight, Thursday 31 December, for kirtan from 7:30 PM to midnight. Everyone is welcome.",
+    dateLabel: "Tonight, 7:30 PM",
+    tag: "Kirtan",
+    href: "/visit",
+    priority: "high",
+    expiresAt: "2027-01-01T00:00:00+03:00",
+  },
+  {
+    id: "new-year-2027",
+    title: "Happy New Year 2027",
+    body: "May Sri Sri Radha Bankebihari bless you and your family with peace, good health, and devotion in the year ahead. See the festivals and Ekadashi days coming up in 2027.",
+    dateLabel: "1 Jan 2027",
+    tag: "Greeting",
+    href: "/festivals",
+    priority: "high",
+    startsAt: "2027-01-01T00:00:00+03:00",
+    expiresAt: "2027-01-08T00:00:00+03:00",
+  },
   {
     id: "welcome-to-iskcon-nairobi",
     title: "Welcome to ISKCON Nairobi",
@@ -43,17 +65,18 @@ export const siteNotices: SiteNotice[] = [
   {
     id: "ekadashi-festival-reminders",
     title: "Ekadashi and festival reminders",
-    body: "You can now enable reminders for Ekadashi and major festivals directly from the temple calendar page.",
-    dateLabel: "New feature",
+    body: "Get a reminder on your device for Ekadashi and major festivals. Turn it on from the temple calendar page.",
+    dateLabel: "Reminders",
     tag: "Calendar",
     href: "/festivals",
   },
 ];
 
-export function getSiteNotices(festivalState: FestivalState): SiteNotice[] {
-  const now = Date.now();
+export function getSiteNotices(festivalState: FestivalState, now = Date.now()): SiteNotice[] {
   const unexpiredNotices = siteNotices.filter(
-    (notice) => !notice.expiresAt || new Date(notice.expiresAt).getTime() > now
+    (notice) =>
+      (!notice.startsAt || new Date(notice.startsAt).getTime() <= now) &&
+      (!notice.expiresAt || new Date(notice.expiresAt).getTime() > now)
   );
   const currentNotices = festivalState.phase === "concluded"
     ? unexpiredNotices.filter((notice) => notice.id !== "kirtan-safari-2026-registration")

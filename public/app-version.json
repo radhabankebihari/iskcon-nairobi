@@ -1,11 +1,11 @@
 {
-  "version": "1.4.7",
-  "name": "Sharper Training Centre Photos",
-  "publishedAt": "2026-12-26",
+  "version": "1.4.8",
+  "name": "New Year Notices",
+  "publishedAt": "2026-12-31",
   "updateMode": "silent",
-  "summary": "Photos on the Hare Krishna Training Centre page are sharper.",
+  "summary": "New Year's Eve kirtan and New Year notices.",
   "highlights": [
-    "Sharper gallery photos on laptops",
-    "A sharper main photo on phones"
+    "New Year's Eve kirtan, 7:30 PM to midnight",
+    "New Year greeting from 1 January"
   ]
 }
